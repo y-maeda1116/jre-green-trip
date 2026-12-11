@@ -14,6 +14,19 @@ jobs:
       working-directory: tools/sync
       golangci-config: configs/.golangci.yml
 
+  js-test:
+    name: JS Test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      # 推薦・期限の計算 (docs/js/recommend.js) のテスト。依存パッケージは無い
+      - name: Test
+        run: node --test tests/
+
   secret-scan:
     name: Secret Scan
     uses: ./.github/workflows/reusable-secret-scan.yml

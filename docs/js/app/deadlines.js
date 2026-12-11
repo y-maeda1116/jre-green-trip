@@ -1,17 +1,8 @@
 "use strict";
 
+// 期限の計算は推薦と同じもの（recommend.js）を使う。別々に持つと食い違う
 function getUpcomingDeadlines() {
-  const now = new Date();
-  const year = now.getFullYear();
-  const month = now.getMonth() + 1;
-
-  return SEASON_BLOCKS.map(block => {
-    let dlYear = year;
-    if (block.deadlineMonth === 1 && month > 1) dlYear++;
-    const day = block.deadlineMonth === 2 ? 28 : (block.deadlineMonth === 1 ? 31 : 30);
-    const date = new Date(dlYear, block.deadlineMonth - 1, day);
-    return { ...block, date, year: dlYear, day };
-  }).filter(d => d.date >= now).sort((a, b) => a.date - b.date);
+  return getUpcomingDeadlinesFrom(SEASON_BLOCKS, new Date());
 }
 
 function renderAlertBanner() {
@@ -23,7 +14,7 @@ function renderAlertBanner() {
   }
   const next = deadlines[0];
   const now = new Date();
-  const diffDays = Math.ceil((next.date - now) / (1000 * 60 * 60 * 24));
+  const diffDays = daysUntil(next.date, now);
 
   if (diffDays > 60) {
     banner.classList.add("alert-banner--hidden");
