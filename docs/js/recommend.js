@@ -11,26 +11,39 @@
  *   6. 最終確認日の新しさ
  */
 
+/**
+ * 期限が切れていない季節ブロックを、期限の近い順に返す。
+ * 有効期限は期限月の月末まで（README の季節ブロックの表）。
+ * - date / day は月末の日（表示とカレンダー登録に使う）
+ * - 期限切れかどうかは「翌月 1 日 0:00 より前か」で判定する（月末の当日中も使える）
+ */
 function getUpcomingDeadlinesFrom(SEASON_BLOCKS, now) {
   var year = now.getFullYear();
   var month = now.getMonth() + 1;
   return SEASON_BLOCKS.map(function (block) {
     var dlYear = year;
     if (block.deadlineMonth === 1 && month > 1) dlYear++;
-    var day = block.deadlineMonth === 1 ? 31 : 30;
-    var date = new Date(dlYear, block.deadlineMonth - 1, day);
+    // new Date(年, 月, 0) は前の月の末日（月の日数に合わせる。7・10 月は 31 日）
+    var date = new Date(dlYear, block.deadlineMonth, 0);
+    var endExclusive = new Date(dlYear, block.deadlineMonth, 1);
     return {
       name: block.name,
       months: block.months,
       issueMonth: block.issueMonth,
       deadlineMonth: block.deadlineMonth,
       date: date,
+      endExclusive: endExclusive,
       year: dlYear,
-      day: day
+      day: date.getDate()
     };
   })
-    .filter(function (d) { return d.date >= now; })
+    .filter(function (d) { return now < d.endExclusive; })
     .sort(function (a, b) { return a.date - b.date; });
+}
+
+/** 期限日（月末）まで、あと何日か。期限日の当日は 0（-0 にしない）。 */
+function daysUntil(date, now) {
+  return Math.max(0, Math.ceil((date - now) / (1000 * 60 * 60 * 24)));
 }
 
 function recommendPlans(PLANS, SEASON_BLOCKS, context) {
@@ -48,7 +61,7 @@ function recommendPlans(PLANS, SEASON_BLOCKS, context) {
   }
 
   var nearestBlock = activeBlocks[0];
-  var diffDays = Math.ceil((nearestBlock.date - now) / (1000 * 60 * 60 * 24));
+  var diffDays = daysUntil(nearestBlock.date, now);
   var activeNames = activeBlocks.map(function (b) { return b.name; });
 
   // 期限切れブロックを除外した候補
@@ -121,5 +134,5 @@ function recommendPlans(PLANS, SEASON_BLOCKS, context) {
 }
 
 if (typeof module !== "undefined" && module.exports) {
-  module.exports = { recommendPlans: recommendPlans, getUpcomingDeadlinesFrom: getUpcomingDeadlinesFrom };
+  module.exports = { recommendPlans: recommendPlans, getUpcomingDeadlinesFrom: getUpcomingDeadlinesFrom, daysUntil: daysUntil };
 }
