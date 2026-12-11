@@ -1,4 +1,4 @@
-// 季節ブロックの期限（recommend.js）のテスト。node --test tests/ で実行する。
+// 季節ブロックの期限（recommend.js）のテスト。node --test tests/*.test.js で実行する。
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const { getUpcomingDeadlinesFrom, recommendPlans, daysUntil } = require("../docs/js/recommend.js");

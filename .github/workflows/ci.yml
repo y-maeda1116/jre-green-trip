@@ -25,7 +25,7 @@ jobs:
           persist-credentials: false
       # 推薦・期限の計算 (docs/js/recommend.js) のテスト。依存パッケージは無い
       - name: Test
-        run: node --test tests/
+        run: node --test tests/*.test.js
 
   secret-scan:
     name: Secret Scan
