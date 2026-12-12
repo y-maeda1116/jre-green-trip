@@ -31,3 +31,33 @@ test("最終日は、期限の近いブロックを推薦し、残り 0 日と�
   assert.ok(Object.is(r.meta.diffDays, 0));
   assert.equal(daysUntil(new Date(2026, 6, 31), new Date(2026, 6, 29, 12, 0)), 2);
 });
+
+test("条件にすべて合うプランは、合わないプランより上に来る（期限が近い加点があっても）", () => {
+  const stations = ["all", ...new Set(PLANS.flatMap((p) => p.baseStations))];
+  const types = ["all", ...new Set(PLANS.map((p) => p.type))];
+  let checked = 0;
+  for (let m = 0; m < 12; m++) {
+    for (let d = 1; d <= 31; d++) {
+      const now = new Date(2026, m, d, 12);
+      if (now.getMonth() !== m) continue;
+      for (const baseStation of stations) {
+        for (const type of types) {
+          const r = recommendPlans(PLANS, SEASON_BLOCKS, { now, baseStation, type });
+          const exact = r.items.map((s) =>
+            s.plan.targetMonth.includes(m + 1) &&
+            (baseStation === "all" || s.plan.baseStations.includes(baseStation)) &&
+            (type === "all" || s.plan.type === type));
+          const firstNon = exact.indexOf(false);
+          if (firstNon !== -1) assert.equal(exact.indexOf(true, firstNon), -1, `${now.toDateString()} ${baseStation} ${type}`);
+          checked++;
+        }
+      }
+    }
+  }
+  assert.ok(checked > 0);
+});
+
+test("2026-01-24・全休: 期限直前の午後休プランは、全休のプランより下になる", () => {
+  const r = recommendPlans(PLANS, SEASON_BLOCKS, { now: new Date(2026, 0, 24, 12), baseStation: "all", type: "全休" });
+  assert.deepEqual(r.items.map((s) => s.plan.type), ["全休", "全休", "午後休"]);
+});

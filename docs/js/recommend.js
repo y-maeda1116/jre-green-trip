@@ -107,18 +107,24 @@ function recommendPlans(PLANS, SEASON_BLOCKS, context) {
     return { plan: p, score: score, reasons: reasons };
   });
 
+  // 完全一致（月・発駅・休暇タイプのすべて一致）か
+  function isExactMatch(plan) {
+    var monthOk = plan.targetMonth.indexOf(currentMonth) !== -1;
+    var stationOk = !baseStation || baseStation === "all" || plan.baseStations.indexOf(baseStation) !== -1;
+    var typeOk = !type || type === "all" || plan.type === type;
+    return monthOk && stationOk && typeOk;
+  }
+
+  // 完全一致を先に（期限が近いときの加点で、条件に合わないプランが上に来ないように）。
+  // それぞれの中は点数の高い順、同点なら所要時間が短い順
   scored.sort(function (a, b) {
+    var ea = isExactMatch(a.plan), eb = isExactMatch(b.plan);
+    if (ea !== eb) return ea ? -1 : 1;
     if (b.score !== a.score) return b.score - a.score;
-    return a.plan.oneWayMinutes - b.plan.oneWayMinutes; // 同点なら所要時間が短い順
+    return a.plan.oneWayMinutes - b.plan.oneWayMinutes;
   });
 
-  // 完全一致（月・発駅・休暇タイプのすべて一致）があるか
-  var hasExactMatch = scored.some(function (s) {
-    var monthOk = s.plan.targetMonth.indexOf(currentMonth) !== -1;
-    var stationOk = !baseStation || baseStation === "all" || s.plan.baseStations.indexOf(baseStation) !== -1;
-    var typeOk = !type || type === "all" || s.plan.type === type;
-    return monthOk && stationOk && typeOk;
-  });
+  var hasExactMatch = scored.some(function (s) { return isExactMatch(s.plan); });
 
   return {
     items: scored.slice(0, 3),
