@@ -1,38 +1,35 @@
-# Secrets
-.env
-.env.*
-.env.local
-.env.*.local
-
-# Python
-.venv/
-__pycache__/
-*.egg-info/
-dist/
-build/
 
 # Coverage
+# Editor
+# Go
+# Logs
+# OS
+# Python
+# Ruff
+# Secrets
+*.egg-info/
+*.log
+*.swo
+*.swp
+*~
+.DS_Store
 .coverage
 .coverage.*
-htmlcov/
-
-# Ruff
-.ruff_cache/
-
-# Logs
-*.log
-
-# OS
-.DS_Store
-Thumbs.db
-
-# Editor
-*.swp
-*.swo
-*~
-.vscode/
+.env
+.env.*
+.env.*.local
+.env.local
 .idea/
+.ruff_cache/
 .serena/
-
-# Go
+.venv/
+.vscode/
+Thumbs.db
+__pycache__/
+build/
+dist/
+htmlcov/
+node_modules/
+playwright-report/
+test-results/
 tools/sync/sync
