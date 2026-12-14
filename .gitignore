@@ -36,3 +36,8 @@ Thumbs.db
 
 # Go
 tools/sync/sync
+
+# e2e テスト
+node_modules/
+test-results/
+playwright-report/
