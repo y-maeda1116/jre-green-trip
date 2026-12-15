@@ -23,9 +23,15 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-      # 推薦・期限の計算 (docs/js/recommend.js) のテスト。依存パッケージは無い
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      # プロパティベーステストに fast-check を使う
+      - run: npm ci
+      # 推薦・期限の計算 (docs/js/recommend.js) のテスト
       - name: Test
-        run: node --test tests/*.test.js
+        run: npm test
 
   secret-scan:
     name: Secret Scan
