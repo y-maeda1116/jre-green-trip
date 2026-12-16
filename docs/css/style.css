@@ -3,6 +3,7 @@
   --primary-light: #E8F5E9;
   --primary-dark: #004D1A;
   --accent: #FF6D00;
+  --accent-strong: #C24100; /* 文字・白文字の背景用（コントラスト 4.5:1 以上） */
   --accent-light: #FFF3E0;
   --bg: #F5F7F5;
   --surface: #FFFFFF;
@@ -62,6 +63,8 @@ body {
   max-width: 480px;
   margin: 0 auto;
   padding: 0 0.25rem;
+  /* ボタンは JS で後から差し込むので、nav-tabs が押し下げられないよう高さを確保 */
+  min-height: 2.1rem;
 }
 
 .station-toggle::-webkit-scrollbar {
@@ -104,7 +107,7 @@ body {
 
 /* Alert Banner */
 .alert-banner {
-  background: var(--accent);
+  background: var(--accent-strong);
   color: white;
   padding: 0.75rem 1rem;
   text-align: center;
@@ -130,7 +133,7 @@ body {
   align-items: center;
   gap: 0.25rem;
   background: white;
-  color: var(--accent);
+  color: var(--accent-strong);
   padding: 0.3rem 0.75rem;
   border-radius: 999px;
   text-decoration: none;
@@ -209,7 +212,7 @@ body {
   border: 2px solid var(--accent);
   border-radius: var(--radius-sm);
   background: var(--accent-light);
-  color: var(--accent);
+  color: var(--accent-strong);
   font-size: 0.8rem;
   font-weight: 600;
   cursor: pointer;
@@ -217,12 +220,12 @@ body {
 }
 
 .quick-filter-btn:hover {
-  background: var(--accent);
+  background: var(--accent-strong);
   color: white;
 }
 
 .quick-filter-btn--active {
-  background: var(--accent);
+  background: var(--accent-strong);
   color: white;
 }
 
@@ -255,6 +258,9 @@ body {
   transition: box-shadow 0.2s, transform 0.2s;
   display: flex;
   flex-direction: column;
+  /* 画面外のカードは描画を後回しにして、初回のスタイル計算・レイアウトの負荷を減らす */
+  content-visibility: auto;
+  contain-intrinsic-size: auto 420px;
 }
 
 .card:hover {
@@ -292,7 +298,7 @@ body {
 
 .card__type-badge--half {
   background: var(--accent-light);
-  color: var(--accent);
+  color: var(--accent-strong);
 }
 
 .card__body {
@@ -359,7 +365,6 @@ body {
   margin-top: 0.4rem;
   font-size: 0.68rem;
   color: var(--text-secondary);
-  opacity: 0.85;
 }
 
 .card__transport {
@@ -379,7 +384,7 @@ body {
   margin-right: 0.25rem;
   margin-bottom: 0.25rem;
   background: #FFF3E0;
-  color: #E65100;
+  color: var(--accent-strong);
   border-radius: 999px;
   font-size: 0.7rem;
   font-weight: 500;
@@ -649,6 +654,16 @@ body {
   color: var(--primary);
   border-color: white;
   font-weight: 600;
+}
+
+/* プラン一覧は JS で描画する。描画前にフッターが画面内に見え、描画後に押し下げられるのを防ぐ */
+.page--plans {
+  min-height: 100vh;
+}
+
+/* 描画が終わる（main.js の init が is-ready を付ける）まで見せない。途中経過の高さ変化を CLS にしない */
+.page--plans:not(.is-ready) {
+  visibility: hidden;
 }
 
 /* Page Sections */

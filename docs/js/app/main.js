@@ -9,6 +9,7 @@ function init() {
   renderCalendarModal();
   renderCards();
   bindEvents();
+  $(".js-page-plans").classList.add("is-ready");
 }
 
 function bindEvents() {
