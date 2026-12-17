@@ -26,6 +26,7 @@ const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 
 function loadData() {
   delete require.cache[require.resolve(DATA_PATH)];
+  // eslint-disable-next-line security/detect-non-literal-require -- 読むのは環境変数 JRE_DATA_PATH で渡したか既定の docs/js/data.js（手元と CI で使う検証ツール）
   return require(DATA_PATH);
 }
 
