@@ -127,9 +127,9 @@ CI 等で `node scripts/validate-plans.js` を実行し、エラーを検出で�
 本リポジトリは [security-base](https://github.com/y-maeda1116/security-base) 由来のファイルを継承しており、
 以下は旅プランサイト本体ではなくセキュリティCI設定として含まれています。
 
-- `reusable-*-security.yml`, `reusable-secret-scan.yml`
+- `.github/workflows/ci.yml` の Go Security・Secret Scan・JS Security（security-base の共通ワークフローを v1.0.0 などのタグの SHA で固定して呼ぶ。新しい版は Dependabot の PR で届く）
 - `.github/dependabot.yml`
-- `configs/`（golangci-lint / ESLint 共通設定）
+- `configs/`（golangci-lint / ESLint 共通設定。ESLint はリポ直下の `eslint.config.mjs` から読み込む）
 - `tools/sync/`（他リポジトリへセキュリティ設定を同期する Go ツール）
 
 サイト本体に変更を加える場合は `docs/` 配下のみで完結します。

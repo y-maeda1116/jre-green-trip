@@ -5,10 +5,13 @@ on:
   push:
     branches: [main]
 
+permissions:
+  contents: read
+
 jobs:
   go-security:
     name: Go Security Check
-    uses: ./.github/workflows/reusable-go-security.yml
+    uses: y-maeda1116/security-base/.github/workflows/reusable-go-security.yml@87ef71874a86ea813f42d0aefab018ed53c59a70 # v1.0.0
     with:
       # Go モジュールは tools/sync 配下、Lint 設定は共通の configs/.golangci.yml
       working-directory: tools/sync
@@ -35,4 +38,11 @@ jobs:
 
   secret-scan:
     name: Secret Scan
-    uses: ./.github/workflows/reusable-secret-scan.yml
+    uses: y-maeda1116/security-base/.github/workflows/reusable-secret-scan.yml@87ef71874a86ea813f42d0aefab018ed53c59a70 # v1.0.0
+
+  # docs/js・tests・scripts の npm audit と ESLint（security ルール）
+  js-security:
+    name: JS Security
+    uses: y-maeda1116/security-base/.github/workflows/reusable-ts-security.yml@87ef71874a86ea813f42d0aefab018ed53c59a70 # v1.0.0
+    with:
+      node-version: "24"
