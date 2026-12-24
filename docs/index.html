@@ -19,6 +19,7 @@
     <nav class="nav-tabs js-nav-tabs">
       <button class="nav-tabs__btn nav-tabs__btn--active" data-page="plans">行き先を探す</button>
       <button class="nav-tabs__btn" data-page="map">運行マップ・時間</button>
+      <button class="nav-tabs__btn" data-page="guide">乗り方ガイド</button>
       <button class="nav-tabs__btn" data-page="rules">利用ルール</button>
     </nav>
   </header>
@@ -49,6 +50,11 @@
         <div class="filter-group__buttons js-type-filter"></div>
       </div>
     </section>
+    <section class="features">
+      <h2 class="features__title">目的から選ぶ</h2>
+      <div class="features__buttons js-feature-filter"></div>
+      <p class="features__lead js-feature-lead" aria-live="polite" hidden></p>
+    </section>
     <div class="result-count js-result-count"></div>
     <div class="cards-container">
       <div class="cards js-cards"></div>
@@ -57,6 +63,10 @@
 
   <section class="page page--map js-page js-page-map" style="display:none">
     <div class="map-section js-map-section"></div>
+  </section>
+
+  <section class="page page--guide js-page js-page-guide" style="display:none">
+    <div class="rules-section js-guide-section"></div>
   </section>
 
   <section class="page page--rules js-page js-page-rules" style="display:none">
@@ -81,8 +91,11 @@
   </div>
 
   <script src="js/data.js"></script>
+  <script src="js/features.js"></script>
   <script src="js/recommend.js"></script>
+  <script src="js/info.js"></script>
   <script src="js/map.js"></script>
+  <script src="js/guide.js"></script>
   <script src="js/app/state.js"></script>
   <script src="js/app/filters.js"></script>
   <script src="js/app/deadlines.js"></script>

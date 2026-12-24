@@ -5,6 +5,7 @@ function init() {
   renderMonthFilter();
   renderTypeFilter();
   renderQuickFilters();
+  renderFeatureFilter();
   renderAlertBanner();
   renderCalendarModal();
   renderCards();
@@ -40,6 +41,14 @@ function bindEvents() {
     renderCards();
   });
 
+  $(".js-feature-filter").addEventListener("click", function(e) {
+    var btn = e.target.closest("[data-feature]");
+    if (!btn) return;
+    var wasActive = state.feature !== null && state.feature.id === btn.dataset.feature;
+    selectFeature(wasActive ? null : btn.dataset.feature);
+    renderCards();
+  });
+
   $(".js-quick-filters").addEventListener("click", function(e) {
     var btn = e.target.closest("[data-quick]");
     if (!btn) return;
@@ -56,6 +65,7 @@ function bindEvents() {
     state.month = "all";
     state.type = "all";
     state.baseStation = "all";
+    selectFeature(null);
     setActiveButton($(".js-month-filter"), document.querySelector('[data-month="all"]'), "filter-btn");
     setActiveButton($(".js-type-filter"), document.querySelector('[data-type="all"]'), "filter-btn");
     setActiveButton($(".js-station-toggle"), document.querySelector('[data-station="all"]'), "station-toggle__btn");
@@ -107,6 +117,10 @@ function switchPage(page) {
   if (page === "map" && !state.mapRendered) {
     renderMapPage("tokyo");
     state.mapRendered = true;
+  }
+  if (page === "guide" && !state.guideRendered) {
+    renderGuidePage();
+    state.guideRendered = true;
   }
   if (page === "rules" && !state.rulesRendered) {
     renderRulesPage();

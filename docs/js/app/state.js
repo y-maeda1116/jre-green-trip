@@ -5,8 +5,10 @@ const state = {
   month: "all",
   type: "all",
   quickFilter: null,
+  feature: null,
   currentPage: "plans",
   mapRendered: false,
+  guideRendered: false,
   rulesRendered: false
 };
 

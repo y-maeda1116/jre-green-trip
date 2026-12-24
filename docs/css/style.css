@@ -229,6 +229,44 @@ body {
   color: white;
 }
 
+/* Features */
+.features {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 1rem 1.25rem;
+}
+
+.features__title {
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.features__buttons {
+  display: flex;
+  gap: 0.375rem;
+  flex-wrap: wrap;
+}
+
+.features__lead {
+  margin-top: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-sm);
+  background: var(--primary-light);
+  font-size: 0.85rem;
+  line-height: 1.7;
+}
+
+.card__point {
+  margin-bottom: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius-sm);
+  background: var(--primary-light);
+  color: var(--primary-dark);
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
 /* Cards */
 .cards-container {
   max-width: 960px;
@@ -681,6 +719,7 @@ body {
 
 /* Page Sections */
 .page--map,
+.page--guide,
 .page--rules {
   max-width: 960px;
   margin: 0 auto;
@@ -948,11 +987,15 @@ body {
 }
 
 .rules-info__steps {
+  margin-bottom: 0.75rem;
   padding-left: 1.4rem;
   font-size: 0.85rem;
   line-height: 1.7;
 }
 
+.rules-info__steps:last-child {
+  margin-bottom: 0;
+}
 .rules-info__step + .rules-info__step {
   margin-top: 0.35rem;
 }

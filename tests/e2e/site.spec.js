@@ -1,6 +1,7 @@
 // @ts-check
 const { test, expect } = require('@playwright/test');
 const { PLANS } = require('../../docs/js/data.js');
+const { FEATURES } = require('../../docs/js/features.js');
 
 const at = (iso) => new Date(`${iso}+09:00`);
 
@@ -22,13 +23,16 @@ function count({ station = 'all', month = 'all', type = 'all' } = {}) {
 const cards = (page) => page.locator('.js-cards > .card');
 const resultCount = (page) => page.locator('.js-result-count');
 
-test('3 つのページを行き来できる', async ({ page }) => {
+test('4 つのページを行き来できる', async ({ page }) => {
   await open(page);
   await expect(page.locator('.js-page-plans')).toBeVisible();
   await page.locator('.nav-tabs__btn', { hasText: '運行マップ・時間' }).click();
   await expect(page.locator('.js-page-map')).toBeVisible();
   await expect(page.locator('.js-page-plans')).toBeHidden();
   await expect(page.locator('.route-card').first()).toBeVisible();
+  await page.locator('.nav-tabs__btn', { hasText: '乗り方ガイド' }).click();
+  await expect(page.locator('.js-page-guide')).toBeVisible();
+  await expect(page.locator('.js-page-guide .rules-info').first()).toContainText('どの席に座る？');
   await page.locator('.nav-tabs__btn', { hasText: '利用ルール' }).click();
   await expect(page.locator('.js-page-rules')).toBeVisible();
   await expect(page.locator('.rule-card').first()).toBeVisible();
@@ -82,6 +86,35 @@ test('クイックフィルタは今月・来月で絞り込み、もう一度�
 
   await weekend.click();
   await expect(cards(page)).toHaveCount(PLANS.length);
+});
+
+test('特集は発駅と重ねて絞り込め、もう一度押すと外れる', async ({ page }) => {
+  await open(page);
+  const rain = FEATURES.find((f) => f.id === 'rain');
+  const btn = page.locator('.js-feature-filter [data-feature="rain"]');
+  await btn.click();
+  await expect(btn).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('.js-feature-lead')).toHaveText(rain.lead);
+  await expect(cards(page)).toHaveCount(rain.picks.length);
+  await expect(page.locator('.card__point')).toHaveText(rain.picks.map((p) => p.point));
+
+  await page.locator('.js-station-toggle [data-station="上野"]').click();
+  await expect(cards(page)).toHaveCount(
+    rain.picks.filter((x) => PLANS.find((p) => p.id === x.plan)?.baseStations.includes('上野')).length,
+  );
+  await page.locator('.js-station-toggle [data-station="all"]').click();
+
+  await btn.click();
+  await expect(page.locator('.js-feature-lead')).toBeHidden();
+  await expect(cards(page)).toHaveCount(PLANS.length);
+
+  // クイックフィルタを押すと特集は外れる
+  await btn.click();
+  await page.locator('.quick-filter-btn[data-quick="now"]').click();
+  await expect(btn).toHaveAttribute('aria-pressed', 'false');
+  await expect(cards(page)).toHaveCount(
+    PLANS.filter((p) => p.type === '午後休' && p.targetMonth.includes(12)).length,
+  );
 });
 
 for (const c of [
