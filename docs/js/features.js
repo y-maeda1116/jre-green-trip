@@ -77,7 +77,7 @@ const FEATURES = [
       { plan: "ueno-tsuchiura-09", point: "城跡と蔵、湖畔の散歩をゆっくり楽しめます" },
       { plan: "shinjuku-tachikawa-10", point: "入園料450円で、コスモスといちょう並木を楽しめます" },
       { plan: "ueno-maebashi-11", point: "臨江閣は入館無料（2027年3月末まで休館予定）" },
-      { plan: "ueno-takahagi-11", point: "片道約2時間50分のロングライドで渓谷の紅葉へ" }
+      { plan: "ueno-takahagi-11", point: "片道約2時間45分かけて、渓谷の紅葉へ" }
     ]
   },
   {
@@ -86,19 +86,19 @@ const FEATURES = [
     title: "101km以上乗り通す",
     lead: "ふつうに買うSuicaグリーン券なら1,550円になる、101km以上の区間に乗るプランから選びました。特典の券は距離に関係なく1枚なので、長く乗るほどお得です。",
     picks: [
-      { plan: "ueno-takahagi-11", point: "上野から高萩まで約2時間50分。サイトで一番長く乗るプランです" },
-      { plan: "tokyo-hitachi-04", point: "東京から日立まで約2時間30分。海の見える駅へ" },
-      { plan: "yokohama-mito-03", point: "横浜から水戸まで、都心を抜けて約2時間30分" },
-      { plan: "tokyo-ito-09", point: "東京から伊東まで、終点まで海沿いを走ります" },
-      { plan: "shinagawa-kawazu-02", point: "品川から伊東まで乗り、その先は伊豆急行で河津へ" },
-      { plan: "shinjuku-maebashi-04", point: "新宿から前橋へ。赤城山麓の桜を見に行きます" },
-      { plan: "ueno-maebashi-05", point: "上野から前橋へ。春のばら園を歩きます" },
-      { plan: "ueno-hitachi-04", point: "上野から勝田まで約2時間10分。ネモフィラの丘へ" },
+      { plan: "yokohama-mito-03", point: "横浜〜水戸の約2時間30分。サイトで一番長くグリーン車に乗れます" },
+      { plan: "ueno-takahagi-11", point: "紅葉の帰りに、水戸から上野までグリーン車で約2時間" },
+      { plan: "tokyo-hitachi-04", point: "海の見える駅へ。帰りの水戸〜東京がグリーン車です" },
+      { plan: "tokyo-ito-09", point: "帰りは伊東から東京まで、直通のグリーン車で約2時間20分" },
+      { plan: "shinagawa-kawazu-02", point: "品川から熱海まで乗り、その先は伊豆急行などで河津へ" },
+      { plan: "shinjuku-maebashi-04", point: "新宿から高崎まで乗り、赤城山麓の桜を見に行きます" },
+      { plan: "ueno-maebashi-05", point: "春のばら園を歩き、帰りは前橋から上野まで直通で" },
+      { plan: "ueno-hitachi-04", point: "ネモフィラの丘の帰りに、勝田から上野まで約2時間10分" },
       { plan: "tokyo-numazu-07", point: "東京から熱海までがグリーン車。その先は普通車で沼津港へ" },
       { plan: "ueno-nikko-08", point: "上野から宇都宮まで乗り、日光線で世界遺産へ" },
       { plan: "ueno-yokokawa-08", point: "上野から高崎まで乗り、碓氷峠のふもとへ" },
       { plan: "ueno-tomioka-02", point: "上野から高崎まで乗り、上信電鉄で富岡製糸場へ" },
-      { plan: "ueno-oarai-12", point: "上野から水戸まで乗り、冬の大洗へ" },
+      { plan: "ueno-oarai-12", point: "冬の大洗を歩き、帰りは水戸から上野まで乗り通し" },
       { plan: "tokyo-utsunomiya-08", point: "東京から宇都宮へ。午後休でも101km以上乗れます" }
     ]
   },

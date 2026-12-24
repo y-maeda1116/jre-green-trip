@@ -44,6 +44,20 @@ const GUIDE_SECTIONS = [
     note: "座りたいときは、始発駅から乗るか、1本見送って早めに並ぶのが確実です。時間帯ごとの傾向は公式の資料が見つからず、2020年ごろの個人の調査などをもとにしています。"
   },
   {
+    title: "遠くまで直通する時間帯は？",
+    lead: "同じ路線でも、時間帯によってはグリーン車のない列車への乗り換えが必要です。1枚の券を長く使うなら、直通する列車がある方向と時間を選びましょう。",
+    head: ["区間", "直通グリーン車の目安"],
+    rows: [
+      ["上野 → 水戸・勝田", "朝7時すぎまでと、14時すぎ以降。その間は土浦から先がグリーン車なし"],
+      ["水戸 → 上野", "朝9時すぎまでと、15時半ごろ以降"],
+      ["上野・東京 ↔ 前橋", "前橋行きは深夜だけ。前橋発は朝と、16時13分・18時15分・19時13分ごろ"],
+      ["東京 ↔ 伊東", "伊東行きは15時すぎ以降の数本。伊東発は朝1本と、17時45分・18時44分・20時5分ごろ"],
+      ["東京 ↔ 上総一ノ宮", "下りは朝8〜9時台と、14時台後半以降。上りは朝、10〜11時台、16時すぎ以降"],
+      ["横浜 → 久里浜", "昼間は1時間に1本ほど。ほかは逗子どまり"]
+    ],
+    note: "2026年10〜12月の時刻表で見た、おもに平日の目安です。2027年3月13日にダイヤ改正があるので、乗る前に当日の時刻表で確認してください。"
+  },
+  {
     title: "乗ってから降りるまで",
     steps: [
       "グリーン車は基本的に4号車と5号車。ホームの表示で乗車位置を確かめる",
@@ -63,6 +77,15 @@ const GUIDE_SOURCES = [
   { label: "JR東日本アプリ公式X「グリーン車の混雑情報」", url: "https://x.com/JREastApps/status/1798633030183223557" },
   { label: "Yahoo!路線情報「グリーン車のリアルタイム混雑情報」", url: "https://blog-transit.yahoo.co.jp/info/20260326_green-car-crowding.html" },
   { label: "グリーン車の混雑の早見表（2020年）", url: "https://takumick.com/jreastgreencar-konzatsu" },
+  { label: "駅探「上野駅 常磐線の時刻表」", url: "https://ekitan.com/timetable/railway/line-station/181-0/d1" },
+  { label: "駅探「水戸駅 常磐線の時刻表」", url: "https://ekitan.com/timetable/railway/line-station/181-29/d1" },
+  { label: "駅探「前橋駅 両毛線の時刻表」", url: "https://ekitan.com/timetable/railway/line-station/109-1/d1" },
+  { label: "マイナビニュース「高崎線・両毛線直通列車の減便」", url: "https://news.mynavi.jp/article/20221231-2551097/" },
+  { label: "駅探「伊東駅 伊東線の時刻表」", url: "https://ekitan.com/timetable/railway/line-station/45-5/d1" },
+  { label: "駅探「東京駅 東海道線の時刻表」", url: "https://ekitan.com/timetable/railway/line-station/149-0/d1" },
+  { label: "駅探「東京駅 総武線の時刻表」", url: "https://ekitan.com/timetable/railway/line-station/120-22/d1" },
+  { label: "駅探「上総一ノ宮駅 外房線の時刻表」", url: "https://ekitan.com/timetable/railway/line-station/129-12/d1" },
+  { label: "駅探「横浜駅 横須賀線の時刻表」", url: "https://ekitan.com/timetable/railway/line-station/164-5/d2" },
   { label: "東海道線の車窓", url: "https://note.com/suwacchi2/n/n96c5e2fee836" }
 ];
 
