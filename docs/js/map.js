@@ -1,7 +1,7 @@
 var ROUTE_LINES = [
   {
     name: "東海道線・伊東線",
-    tagline: "沼津・伊東方面（静岡）",
+    tagline: "熱海・伊東方面（静岡）",
     color: "#FF6D00",
     colorLight: "#FFF3E0",
     stations: [
@@ -10,17 +10,15 @@ var ROUTE_LINES = [
       { name: "大船", fromTokyo: 45, fromShinjuku: 55 },
       { name: "藤沢", fromTokyo: 55, fromShinjuku: 65 },
       { name: "小田原", fromTokyo: 80, fromShinjuku: 90 },
-      { name: "熱海", fromTokyo: 100, fromShinjuku: null },
-      { name: "伊東", fromTokyo: 120, fromShinjuku: null, isFarthest: true },
-      { name: "沼津", fromTokyo: 135, fromShinjuku: null, isFarthest: true }
+      { name: "熱海", fromTokyo: 110, fromShinjuku: null },
+      { name: "伊東", fromTokyo: 135, fromShinjuku: null, isFarthest: true }
     ],
     // 東京発 主要駅の所要時間（目安・分）。null = 直達なし。green は stations.fromTokyo と一致。
     compare: [
       { station: "横浜", green: 25, express: null, shinkansen: 18 },
       { station: "小田原", green: 80, express: null, shinkansen: 33 },
-      { station: "熱海", green: 100, express: 85, shinkansen: 45 },
-      { station: "伊東", green: 120, express: 100, shinkansen: null },
-      { station: "沼津", green: 135, express: null, shinkansen: null }
+      { station: "熱海", green: 110, express: 85, shinkansen: 45 },
+      { station: "伊東", green: 135, express: 100, shinkansen: null }
     ]
   },
   {
@@ -33,13 +31,13 @@ var ROUTE_LINES = [
       { name: "松戸", fromTokyo: 25, fromShinjuku: null },
       { name: "柏", fromTokyo: 35, fromShinjuku: null },
       { name: "取手", fromTokyo: 45, fromShinjuku: null },
-      { name: "土浦", fromTokyo: 65, fromShinjuku: null },
-      { name: "水戸", fromTokyo: 120, fromShinjuku: null },
-      { name: "高萩", fromTokyo: 140, fromShinjuku: null, isFarthest: true }
+      { name: "土浦", fromTokyo: 75, fromShinjuku: null },
+      { name: "水戸", fromTokyo: 130, fromShinjuku: null },
+      { name: "高萩", fromTokyo: 175, fromShinjuku: null, isFarthest: true }
     ],
     compare: [
-      { station: "土浦", green: 65, express: 45, shinkansen: null },
-      { station: "水戸", green: 120, express: 75, shinkansen: null },
+      { station: "土浦", green: 75, express: 45, shinkansen: null },
+      { station: "水戸", green: 130, express: 75, shinkansen: null },
       { station: "いわき", green: null, express: 130, shinkansen: null }
     ]
   },
@@ -52,15 +50,15 @@ var ROUTE_LINES = [
       { name: "上野", fromTokyo: 5, fromShinjuku: 20 },
       { name: "赤羽", fromTokyo: 12, fromShinjuku: 10 },
       { name: "大宮", fromTokyo: 30, fromShinjuku: 35 },
-      { name: "熊谷", fromTokyo: 55, fromShinjuku: 60 },
-      { name: "高崎", fromTokyo: 80, fromShinjuku: 90 },
-      { name: "前橋", fromTokyo: 100, fromShinjuku: 115, isFarthest: true }
+      { name: "熊谷", fromTokyo: 70, fromShinjuku: 70 },
+      { name: "高崎", fromTokyo: 120, fromShinjuku: 115 },
+      { name: "前橋", fromTokyo: 135, fromShinjuku: 130, isFarthest: true }
     ],
     compare: [
       { station: "大宮", green: 30, express: null, shinkansen: 20 },
-      { station: "熊谷", green: 55, express: null, shinkansen: 35 },
-      { station: "高崎", green: 80, express: null, shinkansen: 50 },
-      { station: "前橋", green: 100, express: null, shinkansen: null }
+      { station: "熊谷", green: 70, express: null, shinkansen: 35 },
+      { station: "高崎", green: 120, express: null, shinkansen: 50 },
+      { station: "前橋", green: 135, express: null, shinkansen: null }
     ]
   },
   {
@@ -72,12 +70,12 @@ var ROUTE_LINES = [
       { name: "上野", fromTokyo: 5, fromShinjuku: 20 },
       { name: "赤羽", fromTokyo: 12, fromShinjuku: 10 },
       { name: "大宮", fromTokyo: 30, fromShinjuku: 35 },
-      { name: "小山", fromTokyo: 60, fromShinjuku: 65 },
-      { name: "宇都宮", fromTokyo: 110, fromShinjuku: 115, isFarthest: true }
+      { name: "小山", fromTokyo: 85, fromShinjuku: 80 },
+      { name: "宇都宮", fromTokyo: 120, fromShinjuku: 115, isFarthest: true }
     ],
     compare: [
-      { station: "小山", green: 60, express: null, shinkansen: 40 },
-      { station: "宇都宮", green: 110, express: null, shinkansen: 75 },
+      { station: "小山", green: 85, express: null, shinkansen: 40 },
+      { station: "宇都宮", green: 120, express: null, shinkansen: 75 },
       { station: "郡山", green: null, express: null, shinkansen: 90 }
     ]
   },
@@ -93,7 +91,7 @@ var ROUTE_LINES = [
       { name: "成田", fromTokyo: 75, fromShinjuku: null },
       { name: "成東", fromTokyo: 80, fromShinjuku: null, isFarthest: true },
       { name: "君津", fromTokyo: 80, fromShinjuku: null, isFarthest: true },
-      { name: "上総一ノ宮", fromTokyo: 80, fromShinjuku: null, isFarthest: true },
+      { name: "上総一ノ宮", fromTokyo: 90, fromShinjuku: null, isFarthest: true },
       { name: "成田空港", fromTokyo: 90, fromShinjuku: null, isFarthest: true }
     ],
     compare: [
@@ -329,7 +327,7 @@ var renderRulesPage;
 
     var compareNote = document.createElement("div");
     compareNote.className = "map-note";
-    compareNote.textContent = "各路線カードの下部に、列車種別（グリーン車／特急／新幹線）の所要時間比較を掲載。東京発基準の目安で、特急・新幹線はグリーン券の対象外（参考値）です。";
+    compareNote.textContent = "各路線カードの下部に、列車種別（グリーン車／特急／新幹線）の所要時間比較を掲載。東京発基準の目安で、特急・新幹線はグリーン券の対象外（参考値）です。東海道線の函南・三島・沼津はJR東海の区間で、JRE BANK特典のグリーン券では利用できません。";
     wrapper.appendChild(compareNote);
 
     var sorted = ROUTE_LINES
@@ -389,6 +387,111 @@ var renderRulesPage;
     return card;
   }
 
+  // 利用ルールの表・手順。内容は RULE_SOURCES のページで確認したもの
+  var INFO_SECTIONS = [
+    {
+      title: "いつもらえて、いつまで使える？",
+      lead: "判定日に資産残高50万円以上などの条件を満たすと1枚、年に最大4枚進呈されます。有効期間は進呈日から約3か月。実際の期限は、アプリの表示で確認してください。",
+      head: ["判定日", "進呈の目安", "使える期間の目安"],
+      rows: [
+        ["12月25日", "2月1日以降", "2月〜4月末"],
+        ["3月25日", "5月1日以降", "5月〜7月末"],
+        ["6月25日", "8月1日以降", "8月〜10月末"],
+        ["9月25日", "11月1日以降", "11月〜翌1月末"]
+      ]
+    },
+    {
+      title: "受け取りから乗車までの流れ",
+      steps: [
+        "乗車する当日に、モバイルSuicaアプリの「Suicaグリーン券メニュー」を開く",
+        "JRE BANK特典のグリーン券を選び、乗車駅と降車駅を指定して受け取る",
+        "いつもどおり改札を通り、グリーン車の空いている席（ランプが赤）に座る",
+        "座席の上の読み取り部にスマートフォンをタッチし、ランプが緑になれば完了",
+        "席を移るときや乗り継ぐときは、もう一度タッチする"
+      ]
+    },
+    {
+      title: "どこまで乗るとお得？",
+      lead: "ふつうに買うSuicaグリーン券は、乗る距離で料金が決まります。1枚で比べると、101km以上の区間に使うのが一番お得です。",
+      head: ["営業キロ", "Suicaグリーン料金", "東京駅からの例"],
+      rows: [
+        ["50kmまで", "750円", "八王子（47.4km）"],
+        ["100kmまで", "1,000円", "土浦・小山・小田原・上総一ノ宮・大月"],
+        ["101km以上", "1,550円", "熱海・伊東・高崎・宇都宮・水戸"]
+      ],
+      note: "同じ行き先でも発駅で変わります。熱海までは東京から104.6kmで1,550円の区間、品川からだと97.8kmで1,000円の区間です。"
+    }
+  ];
+
+  var RULE_SOURCES = [
+    { label: "JRE BANK「JR東日本特典」", url: "https://www.rakuten-bank.co.jp/jrebank/campaign/jreg-tokuten/" },
+    { label: "JR東日本「普通列車グリーン車」", url: "https://www.jreast.co.jp/railway/train/green/index.html" },
+    { label: "JR東日本「グリーン料金・乗り継ぎ」", url: "https://www.jreast.co.jp/kippu/15.html" }
+  ];
+
+  function appendText(parent, tag, className, text) {
+    var el = document.createElement(tag);
+    el.className = className;
+    el.textContent = text;
+    parent.appendChild(el);
+    return el;
+  }
+
+  function createInfoTable(section) {
+    var scroll = document.createElement("div");
+    scroll.className = "rules-info__scroll";
+    var table = document.createElement("table");
+    table.className = "rules-info__table";
+
+    var headRow = document.createElement("tr");
+    section.head.forEach(function (text) {
+      appendText(headRow, "th", "rules-info__th", text).scope = "col";
+    });
+    var thead = document.createElement("thead");
+    thead.appendChild(headRow);
+    table.appendChild(thead);
+
+    var tbody = document.createElement("tbody");
+    section.rows.forEach(function (row) {
+      var tr = document.createElement("tr");
+      row.forEach(function (text) { appendText(tr, "td", "rules-info__td", text); });
+      tbody.appendChild(tr);
+    });
+    table.appendChild(tbody);
+    scroll.appendChild(table);
+    return scroll;
+  }
+
+  function createInfoSection(section) {
+    var el = document.createElement("section");
+    el.className = "rules-info";
+    appendText(el, "h3", "rules-info__title", section.title);
+    if (section.lead) appendText(el, "p", "rules-info__text", section.lead);
+    if (section.rows) el.appendChild(createInfoTable(section));
+    if (section.steps) {
+      var ol = document.createElement("ol");
+      ol.className = "rules-info__steps";
+      section.steps.forEach(function (step) { appendText(ol, "li", "rules-info__step", step); });
+      el.appendChild(ol);
+    }
+    if (section.note) appendText(el, "p", "rules-info__text", section.note);
+    return el;
+  }
+
+  function createSources() {
+    var el = document.createElement("p");
+    el.className = "rules-sources";
+    el.appendChild(document.createTextNode("2026年12月24日に確認。最新の内容は公式ページへ："));
+    RULE_SOURCES.forEach(function (source, i) {
+      if (i > 0) el.appendChild(document.createTextNode("、"));
+      var a = appendText(el, "a", "rules-sources__link", source.label);
+      a.href = source.url;
+      a.target = "_blank";
+      a.rel = "noopener";
+    });
+    return el;
+  }
+
   renderRulesPage = function () {
     var container = $(".js-rules-section");
     while (container.firstChild) container.removeChild(container.firstChild);
@@ -398,7 +501,7 @@ var renderRulesPage;
 
     var title = document.createElement("h2");
     title.className = "rules-title";
-    title.textContent = "グリーン車クーポンの重要ルール";
+    title.textContent = "JRE BANK特典グリーン券の重要ルール";
     wrapper.appendChild(title);
 
     var subtitle = document.createElement("p");
@@ -410,19 +513,35 @@ var renderRulesPage;
       {
         type: "pro",
         title: "改札を出ない乗り継ぎが可能",
-        description: "改札を出なければ、同一方向の列車に1枚のグリーン券（クーポン）で乗り継げます。複数の列車を乗り継いでも、改札を出ない限り1回分の消費で済みます。",
-        example: "例：高崎線（大宮まで）→ 大船で横須賀線に乗り換え → 逗子へ（1枚でOK）"
+        description: "改札を出なければ、同一方向の列車に1枚のグリーン券で乗り継げます。降りる前と乗り継いだ後に、座席上の読み取り部へのタッチが必要です。大船駅では、藤沢方面と北鎌倉方面の乗り継ぎも1枚でできます。",
+        example: "例：大宮 → 大船（東海道線直通）→ 横須賀線に乗り換えて逗子へ（1枚でOK）"
       },
       {
         type: "warning",
-        title: "中央線・青梅線は独立エリア",
-        description: "中央線快速・青梅線のグリーン車は、他線区（東海道線や総武快速線など）との間で1枚のグリーン券での乗り継ぎができません。完全に独立したエリアとして片道1回分が消費されます。",
-        example: "例：中央線と東海道線をまたぐ利用には、2枚のグリーン券が必要"
+        title: "方向が変わる乗り継ぎは2枚必要",
+        description: "東京駅・新宿駅で中央線快速と他線区を乗り継ぐ場合は、区間ごとにグリーン券が必要です。立川駅での八王子方面と青梅線、大宮駅での宇都宮線と高崎線、品川駅での横須賀線（西大井方面）と東海道線（大井町方面）なども、同じく1枚では乗り継げません。",
+        example: "例：立川 → 東京（中央線快速）→ 横浜（東海道線）は2枚必要"
+      },
+      {
+        type: "warning",
+        title: "沼津・三島・函南までは使えない",
+        description: "特典のグリーン券が使えるのは、JR東日本の営業路線内だけです。JR東海の区間になる函南・三島・沼津の各駅を含む利用はできません。東海道線で使えるのは熱海まで、伊東線は伊東までです。",
+        example: "例：沼津へ行くときは、熱海までグリーン車、熱海から普通車"
+      },
+      {
+        type: "warning",
+        title: "受け取った券は当日限り",
+        description: "モバイルSuicaアプリで受け取り操作をしたグリーン券は、その日しか使えません。前日までに受け取らず、乗車する当日に、行き先が決まってから受け取りましょう。",
+        example: "例：旅行の前夜に受け取ると、翌日の旅行では使えない"
       }
     ];
 
     rules.forEach(function (rule) {
       wrapper.appendChild(createRuleCard(rule));
+    });
+
+    INFO_SECTIONS.forEach(function (section) {
+      wrapper.appendChild(createInfoSection(section));
     });
 
     var tipsTitle = document.createElement("h3");
@@ -435,9 +554,11 @@ var renderRulesPage;
 
     var tips = [
       "普通列車（快速・普通）の2階建てグリーン車のみ対象。特急には使用不可。",
-      "有効期限は3ヶ月（季節ブロック制）。期限切れに注意。",
-      "座席は自由席（2階建て車両の1階・2階）。指定席ではありません。",
-      "事前にグリーン券（クーポン）をJRE BANKアプリで取得する必要があります。"
+      "受け取れるのはモバイルSuicaだけ。カードタイプのSuicaでは使えません。",
+      "モバイルSuicaを複数登録している人は、どの端末に届くかを進呈前に確認しておくと安心です。",
+      "座席は自由席です。通路やデッキに立つ場合もグリーン券が必要です。",
+      "満席で普通車に移るときは、グリーンアテンダントに申し出て「不使用証」を受け取り、7日以内に専用フォームで申告します。",
+      "一部、グリーン車を連結していない車両で運転する列車があります。乗る前に時刻表で確認しましょう。"
     ];
 
     tips.forEach(function (tip) {
@@ -447,6 +568,7 @@ var renderRulesPage;
     });
 
     wrapper.appendChild(tipsList);
+    wrapper.appendChild(createSources());
     container.appendChild(wrapper);
   };
 })();

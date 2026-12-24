@@ -11,7 +11,7 @@ function createCard(plan) {
 
   const seasonLabel = document.createElement("div");
   seasonLabel.className = "season-block-label";
-  seasonLabel.textContent = plan.seasonBlock;
+  seasonLabel.textContent = [].concat(plan.seasonBlock).join("・");
   headerLeft.appendChild(seasonLabel);
 
   const title = document.createElement("h3");
@@ -106,6 +106,26 @@ function createCard(plan) {
   scheduleNote.textContent = "※目安です。乗車前に当日のダイヤ・営業時間・開催日を公式サイトでご確認ください。";
   schedule.appendChild(scheduleNote);
 
+  if (plan.officialUrl || plan.lastVerified) {
+    const source = document.createElement("div");
+    source.className = "card__source";
+    if (plan.officialUrl) {
+      const link = document.createElement("a");
+      link.className = "card__source-link";
+      link.href = plan.officialUrl;
+      link.target = "_blank";
+      link.rel = "noopener";
+      link.textContent = "現地の最新情報を見る";
+      source.appendChild(link);
+    }
+    if (plan.lastVerified) {
+      const verified = document.createElement("span");
+      verified.textContent = "最終確認日：" + plan.lastVerified;
+      source.appendChild(verified);
+    }
+    schedule.appendChild(source);
+  }
+
   card.appendChild(schedule);
 
   return card;
@@ -161,7 +181,7 @@ function createRecommendCard(item) {
 
   var meta = document.createElement("div");
   meta.className = "recommend-card__meta";
-  meta.textContent = plan.baseStations.join("・") + "発・片道約" + plan.oneWayMinutes + "分・" + plan.seasonBlock;
+  meta.textContent = plan.baseStations.join("・") + "発・片道約" + plan.oneWayMinutes + "分・" + [].concat(plan.seasonBlock).join("・");
   card.appendChild(meta);
 
   var reasons = document.createElement("div");
