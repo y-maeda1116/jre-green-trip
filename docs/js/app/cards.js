@@ -63,6 +63,8 @@ function createCard(plan) {
   desc.textContent = plan.description;
   body.appendChild(desc);
 
+  body.appendChild(createGreenSection(plan));
+
   const spotsDiv = document.createElement("div");
   spotsDiv.className = "card__spots";
   plan.spots.forEach(function(spot) {
@@ -137,6 +139,31 @@ function createCard(plan) {
   card.appendChild(schedule);
 
   return card;
+}
+
+// グリーン車に乗る区間。券の対象外の移動と見分けられるよう、全プランで表示する
+function createGreenSection(plan) {
+  const green = plan.greenCarSection;
+  const wrap = document.createElement("div");
+  wrap.className = "card__green";
+
+  const title = document.createElement("div");
+  title.className = "card__green-title";
+  title.textContent = "グリーン車に乗る区間";
+  wrap.appendChild(title);
+
+  const section = document.createElement("div");
+  section.className = "card__green-section";
+  section.textContent = plan.baseStations.join("・") + " → " + green.to + "（" + green.line + "）";
+  wrap.appendChild(section);
+
+  if (plan.greenCarNote) {
+    const note = document.createElement("div");
+    note.className = "card__green-note";
+    note.textContent = plan.greenCarNote;
+    wrap.appendChild(note);
+  }
+  return wrap;
 }
 
 function renderRecommend() {

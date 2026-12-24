@@ -66,12 +66,13 @@ jre-green-trip/
   id: "tokyo-narita-06",            // 一意ID（発駅-目的地-月）
   baseStations: ["東京"],            // 発駅の配列（複数発駅は ["東京", "品川"]）
   destinationStation: "成田",        // 目的地の代表駅
-  oneWayMinutes: 75,                 // 片道所要時間（分）。所要時間順の並べ替えに使用
+  oneWayMinutes: 75,                 // グリーン車区間の片道所要時間（分）。所要時間順の並べ替えに使用
   greenCarSection: {                 // 普通列車グリーン券の利用区間
     from: "東京",
     to: "成田",
     line: "成田線"
   },
+  greenCarNote: "…",                 // 任意。直通の時間帯が限られるときの注意。カードの「グリーン車に乗る区間」に表示
   additionalTransport: [],           // グリーン券対象外の追加移動。{ mode, section, note } の配列
   targetMonth: [6],                  // 対象月の配列
   seasonBlock: "5-7月期（5月進呈分）", // 季節ブロック（SEASON_BLOCKS に対応）。対象月が2つにまたがるときは配列
@@ -88,6 +89,8 @@ jre-green-trip/
 ```
 
 > `baseStation`（文字列）は `baseStations`（配列）へ移行済み。所要時間順の並べ替えには `oneWayMinutes`、グリーン車区間の取得には `greenCarSection` を使用します。
+
+プランは日帰りが前提です。往復の移動も含めて、全休（1日）か午後休（12時半ごろ以降の出発）に収まる行程にします。グリーン車に乗る区間が移動の中心になる行き先を選び、モデルの時刻にグリーン車付きの列車が走っているかを時刻表で確認してください。
 
 開催日が毎年変わるイベントは、特定の年の日付ではなく「例年10月2〜3週目ごろ」のように例年の時期で書きます。
 

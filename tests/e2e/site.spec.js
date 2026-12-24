@@ -170,3 +170,13 @@ test('運行マップは東京発と新宿発を切り替えられる', async ({
   await expect(page.getByText('※ 常磐線・総武快速線は新宿からの直通がありません（乗り換えが必要）。')).toBeVisible();
   await expect(page.locator('.map-summary')).not.toHaveText(/** @type {string} */ (tokyoSummary));
 });
+
+test('どのカードにもグリーン車に乗る区間が出て、注意があるときは続けて出る', async ({ page }) => {
+  await open(page);
+  await expect(page.locator('.js-cards .card__green-section')).toHaveText(
+    PLANS.map((p) => `${p.baseStations.join('・')} → ${p.greenCarSection.to}（${p.greenCarSection.line}）`),
+  );
+  await expect(page.locator('.js-cards .card__green-note')).toHaveText(
+    PLANS.filter((p) => p.greenCarNote).map((p) => p.greenCarNote),
+  );
+});

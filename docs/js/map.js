@@ -90,7 +90,7 @@ var ROUTE_LINES = [
       { name: "千葉", fromTokyo: 40, fromShinjuku: null },
       { name: "成田", fromTokyo: 75, fromShinjuku: null },
       { name: "成東", fromTokyo: 80, fromShinjuku: null, isFarthest: true },
-      { name: "君津", fromTokyo: 80, fromShinjuku: null, isFarthest: true },
+      { name: "君津", fromTokyo: 90, fromShinjuku: null, isFarthest: true },
       { name: "上総一ノ宮", fromTokyo: 90, fromShinjuku: null, isFarthest: true },
       { name: "成田空港", fromTokyo: 90, fromShinjuku: null, isFarthest: true }
     ],
@@ -342,6 +342,11 @@ var renderRulesPage;
     sorted.forEach(function (item) {
       wrapper.appendChild(createRouteCard(item.route, mapDeparture));
     });
+
+    var directNote = document.createElement("div");
+    directNote.className = "map-note";
+    directNote.textContent = "※ 終点に近い区間（高萩・前橋・伊東・成東・大月など）へグリーン車のまま直通する列車は、時間帯が限られます。くわしくは「乗り方ガイド」をご覧ください。";
+    wrapper.appendChild(directNote);
 
     if (mapDeparture === "shinjuku") {
       var note = document.createElement("div");
