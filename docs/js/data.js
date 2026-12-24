@@ -46,7 +46,7 @@ const PLANS = [
     oneWayMinutes: 90,
     greenCarSection: { from: "品川", to: "小田原", line: "東海道線" },
     additionalTransport: [
-      { mode: "箱根登山鉄道", section: "小田原駅 → 箱根湯本駅", note: "グリーン券の対象外" }
+      { mode: "箱根登山鉄道", section: "小田原駅 → 箱根湯本駅", kind: "rail", minutes: 15, fare: "片道360円" }
     ],
     targetMonth: [5],
     seasonBlock: "5-7月期（5月進呈分）",
@@ -144,7 +144,7 @@ const PLANS = [
     oneWayMinutes: 30,
     greenCarSection: { from: "東京", to: "大宮", line: "宇都宮線・高崎線" },
     additionalTransport: [
-      { mode: "ニューシャトル", section: "大宮駅 → 鉄道博物館駅", note: "1駅。グリーン券の対象外" }
+      { mode: "ニューシャトル", section: "大宮駅 → 鉄道博物館駅", kind: "rail", minutes: 3, fare: "片道190円" }
     ],
     targetMonth: [12],
     seasonBlock: "11-1月期（11月進呈分）",
@@ -166,8 +166,9 @@ const PLANS = [
     oneWayMinutes: 60,
     greenCarSection: { from: "東京", to: "高尾", line: "中央線快速" },
     additionalTransport: [
-      { mode: "乗換（品川発の場合）", section: "品川 → 東京", note: "山手線等で東京駅へ。グリーン券の対象は東京〜高尾" },
-      { mode: "京王線", section: "高尾駅 → 高尾山口駅", note: "グリーン券の対象外" }
+      { mode: "山手線など（普通車）", section: "品川駅 → 東京駅", kind: "jr", minutes: 10, note: "品川発の場合。グリーン券の対象は東京〜高尾" },
+      { mode: "京王線", section: "高尾駅 → 高尾山口駅", kind: "rail", minutes: 3, fare: "片道140円" },
+      { mode: "ケーブルカー", section: "高尾山口駅 → 山腹", kind: "other", minutes: 6, fare: "往復980円", optional: true, note: "高尾登山電鉄。歩いて登ってもよい" }
     ],
     targetMonth: [1],
     seasonBlock: "11-1月期（11月進呈分）",
@@ -188,8 +189,8 @@ const PLANS = [
     oneWayMinutes: 50,
     greenCarSection: { from: "新宿", to: "高尾", line: "中央線快速" },
     additionalTransport: [
-      { mode: "京王線", section: "高尾駅 → 高尾山口駅", note: "グリーン券の対象外" },
-      { mode: "ケーブルカー", section: "高尾山口駅 → 山腹", note: "高尾登山電鉄" }
+      { mode: "京王線", section: "高尾駅 → 高尾山口駅", kind: "rail", minutes: 3, fare: "片道140円" },
+      { mode: "ケーブルカー", section: "高尾山口駅 → 山腹", kind: "other", minutes: 6, fare: "往復980円", optional: true, note: "高尾登山電鉄。歩いて登ってもよい" }
     ],
     targetMonth: [1, 12],
     seasonBlock: "11-1月期（11月進呈分）",
@@ -231,7 +232,7 @@ const PLANS = [
     greenCarSection: { from: "上野", to: "勝田", line: "常磐線" },
     greenCarNote: "行きは、平日の朝8時台〜14時ごろの上野発だと、土浦から先はグリーン車のない列車になります。帰りの勝田15時半ごろ以降の上野方面なら乗り通せるので、券は帰りに使うのがおすすめです。行きに使うなら、上野7時2分ごろまでの直通列車で。",
     additionalTransport: [
-      { mode: "路線バス", section: "勝田駅 → 国営ひたち海浜公園（西口）", note: "約15分" }
+      { mode: "路線バス", section: "勝田駅 → 国営ひたち海浜公園（西口）", kind: "bus", minutes: 15, fare: "片道600円" }
     ],
     targetMonth: [4, 5],
     seasonBlock: ["2-4月期（2月進呈分）", "5-7月期（5月進呈分）"],
@@ -293,8 +294,8 @@ const PLANS = [
     oneWayMinutes: 110,
     greenCarSection: { from: "東京", to: "熱海", line: "東海道線" },
     additionalTransport: [
-      { mode: "JR東海 東海道線", section: "熱海駅 → 沼津駅", note: "約20分。JRE BANK特典のグリーン券は函南・三島・沼津を含む区間では使えないため、普通車で移動" },
-      { mode: "路線バス", section: "沼津駅 → 沼津港", note: "約15分" }
+      { mode: "JR東海 東海道線（普通車）", section: "熱海駅 → 沼津駅", kind: "jr", minutes: 20, note: "JRE BANK特典のグリーン券は、函南・三島・沼津を含む区間では使えない" },
+      { mode: "路線バス", section: "沼津駅 → 沼津港", kind: "bus", minutes: 15, fare: "片道230〜240円" }
     ],
     targetMonth: [7, 8],
     seasonBlock: ["5-7月期（5月進呈分）", "8-10月期（8月進呈分）"],
@@ -316,7 +317,7 @@ const PLANS = [
     oneWayMinutes: 115,
     greenCarSection: { from: "新宿", to: "高崎", line: "湘南新宿ライン" },
     additionalTransport: [
-      { mode: "JR信越本線", section: "高崎駅 → 群馬八幡駅", note: "少林山達磨寺まで駅から徒歩約18分。普通列車グリーン券の対象外" }
+      { mode: "JR信越本線（普通車）", section: "高崎駅 → 群馬八幡駅", kind: "jr", minutes: 6, note: "少林山達磨寺まで駅から徒歩約18分" }
     ],
     targetMonth: [11, 12],
     seasonBlock: "11-1月期（11月進呈分）",
@@ -378,8 +379,8 @@ const PLANS = [
     oneWayMinutes: 60,
     greenCarSection: { from: "新宿", to: "高尾", line: "中央線快速" },
     additionalTransport: [
-      { mode: "京王線", section: "高尾駅 → 高尾山口駅", note: "グリーン券の対象外" },
-      { mode: "ケーブルカー", section: "高尾山口駅 → 山腹", note: "高尾登山電鉄" }
+      { mode: "京王線", section: "高尾駅 → 高尾山口駅", kind: "rail", minutes: 3, fare: "片道140円" },
+      { mode: "ケーブルカー", section: "高尾山口駅 → 山腹", kind: "other", minutes: 6, fare: "往復980円", optional: true, note: "高尾登山電鉄。歩いて登ってもよい" }
     ],
     targetMonth: [6],
     seasonBlock: "5-7月期（5月進呈分）",
@@ -422,8 +423,8 @@ const PLANS = [
     greenCarSection: { from: "新宿", to: "青梅", line: "中央線快速・青梅線" },
     greenCarNote: "立川〜青梅だけを走る列車には、グリーン車がないものがあります。東京・新宿方面へ直通する列車を選んでください。",
     additionalTransport: [
-      { mode: "青梅線（普通車のみ）", section: "青梅駅 → 奥多摩駅", note: "青梅駅で乗り換え。この区間にグリーン車はない" },
-      { mode: "レンタサイクル", section: "奥多摩駅前", note: "任意。営業日はカレンダー制、貸出受付は15時まで" }
+      { mode: "JR青梅線（普通車）", section: "青梅駅 → 奥多摩駅", kind: "jr", minutes: 35, note: "青梅駅で乗り換え。この区間にグリーン車はない" },
+      { mode: "レンタサイクル", section: "奥多摩駅前", kind: "other", optional: true, note: "営業日はカレンダー制、貸出受付は15時まで" }
     ],
     targetMonth: [7, 8],
     seasonBlock: ["5-7月期（5月進呈分）", "8-10月期（8月進呈分）"],
@@ -445,7 +446,8 @@ const PLANS = [
     greenCarSection: { from: "上野", to: "前橋", line: "高崎線" },
     greenCarNote: "行きは高崎で両毛線の普通車に乗り換えます。帰りの前橋発は、16時13分・18時15分・19時13分ごろに高崎線へ直通するグリーン車付きの列車があり、上野まで乗り通せます。",
     additionalTransport: [
-      { mode: "路線バス", section: "前橋駅 → るなぱあく・臨江閣前", note: "約10分" }
+      { mode: "JR両毛線（普通車）", section: "高崎駅 → 前橋駅", kind: "jr", minutes: 15, note: "行きのみ。帰りの直通列車は前橋からグリーン車に乗れる" },
+      { mode: "路線バス", section: "前橋駅 → るなぱあく・臨江閣前", kind: "bus", minutes: 10, fare: "片道200円" }
     ],
     targetMonth: [11],
     seasonBlock: "11-1月期（11月進呈分）",
@@ -468,7 +470,7 @@ const PLANS = [
     oneWayMinutes: 100,
     greenCarSection: { from: "上野", to: "宇都宮", line: "宇都宮線" },
     additionalTransport: [
-      { mode: "路線バス", section: "宇都宮駅西口 → 資料館入口", note: "関東バス 約30分、下車後徒歩約5分" }
+      { mode: "路線バス（関東バス）", section: "宇都宮駅西口 → 資料館入口", kind: "bus", minutes: 30, fare: "片道530円", note: "下車後徒歩約5分" }
     ],
     targetMonth: [10],
     seasonBlock: "8-10月期（8月進呈分）",
@@ -491,8 +493,8 @@ const PLANS = [
     greenCarSection: { from: "上野", to: "水戸", line: "常磐線" },
     greenCarNote: "日中は、水戸から先にグリーン車付きの列車がほとんどありません。券は帰りの水戸 → 上野方面で使うのがおすすめです。行きの平日朝8時台〜14時ごろの上野発は、土浦から先もグリーン車がありません。",
     additionalTransport: [
-      { mode: "常磐線（普通車）", section: "水戸駅 → 高萩駅", note: "約50分。日中はグリーン車付きの列車がほとんどない" },
-      { mode: "シャトルバス/タクシー", section: "高萩駅西口 → 花貫渓谷", note: "紅葉まつり期間中に運行。片道は平日500円・土日祝700円が目安" }
+      { mode: "JR常磐線（普通車）", section: "水戸駅 → 高萩駅", kind: "jr", minutes: 50, note: "日中はグリーン車付きの列車がほとんどない" },
+      { mode: "シャトルバス", section: "高萩駅西口 → 花貫渓谷", kind: "bus", fare: "片道 平日500円・土日祝700円が目安", note: "紅葉まつり期間中に運行" }
     ],
     targetMonth: [11],
     seasonBlock: "11-1月期（11月進呈分）",
@@ -514,7 +516,7 @@ const PLANS = [
     oneWayMinutes: 65,
     greenCarSection: { from: "上野", to: "土浦", line: "常磐線" },
     additionalTransport: [
-      { mode: "路線バス", section: "土浦駅西口 → 亀城公園前", note: "約6分" }
+      { mode: "路線バス", section: "土浦駅西口 → 亀城公園前", kind: "bus", minutes: 6, optional: true, note: "歩いても行ける" }
     ],
     targetMonth: [9],
     seasonBlock: "8-10月期（8月進呈分）",
@@ -576,9 +578,7 @@ const PLANS = [
     destinationStation: "鎌倉",
     oneWayMinutes: 30,
     greenCarSection: { from: "横浜", to: "鎌倉", line: "横須賀線" },
-    additionalTransport: [
-      { mode: "徒歩", section: "鎌倉駅 → 銭洗弁財天", note: "約17〜20分" }
-    ],
+    additionalTransport: [],
     targetMonth: [9],
     seasonBlock: "8-10月期（8月進呈分）",
     title: "横浜発で行く 鎌倉・銭洗弁財天と佐助散策",
@@ -600,7 +600,8 @@ const PLANS = [
     greenCarSection: { from: "東京", to: "伊東", line: "東海道線・伊東線" },
     greenCarNote: "午前中に伊東まで直通する普通列車はなく、行きは熱海で伊東線の普通車に乗り換えます。帰りの伊東17時45分・18時44分ごろ発は東京方面へ直通するので、券は帰りに使うのがおすすめです。",
     additionalTransport: [
-      { mode: "路線バス", section: "伊東駅 → 城ヶ崎海岸・大室山", note: "東海バス。グリーン券の対象外" }
+      { mode: "JR伊東線（普通車）", section: "熱海駅 → 伊東駅", kind: "jr", minutes: 25, note: "行きのみ。帰りの直通列車は伊東からグリーン車に乗れる" },
+      { mode: "路線バス（東海バス）", section: "伊東駅 → 城ヶ崎海岸・大室山", kind: "bus", fare: "片道860〜880円" }
     ],
     targetMonth: [9],
     seasonBlock: "8-10月期（8月進呈分）",
@@ -622,8 +623,8 @@ const PLANS = [
     oneWayMinutes: 90,
     greenCarSection: { from: "東京", to: "君津", line: "総武快速線・内房線" },
     additionalTransport: [
-      { mode: "内房線（普通車）", section: "君津駅 → 浜金谷駅", note: "約25分。グリーン車なし" },
-      { mode: "鋸山ロープウェー", section: "山麓駅 → 山頂駅", note: "浜金谷駅から徒歩約10分" }
+      { mode: "JR内房線（普通車）", section: "君津駅 → 浜金谷駅", kind: "jr", minutes: 25 },
+      { mode: "鋸山ロープウェー", section: "山麓駅 → 山頂駅", kind: "other", minutes: 4, fare: "往復1,200円", note: "浜金谷駅から徒歩約10分" }
     ],
     targetMonth: [9, 10],
     seasonBlock: "8-10月期（8月進呈分）",
@@ -645,7 +646,7 @@ const PLANS = [
     oneWayMinutes: 60,
     greenCarSection: { from: "東京", to: "佐倉", line: "総武快速線・総武本線" },
     additionalTransport: [
-      { mode: "路線バス/徒歩", section: "JR佐倉駅 → 武家屋敷・佐倉城址公園", note: "武家屋敷まで徒歩約15分、国立歴史民俗博物館までバス約15分" }
+      { mode: "路線バス", section: "JR佐倉駅 → 国立歴史民俗博物館", kind: "bus", minutes: 15, note: "武家屋敷へは駅から徒歩約15分" }
     ],
     targetMonth: [10],
     seasonBlock: "8-10月期（8月進呈分）",
@@ -669,7 +670,7 @@ const PLANS = [
     greenCarSection: { from: "新宿", to: "大月", line: "中央線快速" },
     greenCarNote: "大月まで直通する列車は限られます。2027年3月13日の改正で、東京8時発（平日）・8時8分発（土休日）が大月行きになる予定です。帰りも「東京行き」を選んでください。高尾どまりの列車には、グリーン車がないことがあります。",
     additionalTransport: [
-      { mode: "富士山麓電気鉄道", section: "大月駅 → 河口湖駅", note: "約55分。グリーン券の対象外" }
+      { mode: "富士山麓電気鉄道", section: "大月駅 → 河口湖駅", kind: "rail", minutes: 55, fare: "片道1,170円" }
     ],
     targetMonth: [10],
     seasonBlock: "8-10月期（8月進呈分）",
@@ -691,7 +692,7 @@ const PLANS = [
     oneWayMinutes: 45,
     greenCarSection: { from: "品川", to: "藤沢", line: "東海道線" },
     additionalTransport: [
-      { mode: "江ノ島電鉄", section: "藤沢駅 → 江ノ島駅", note: "約10分。グリーン券の対象外" }
+      { mode: "江ノ電", section: "藤沢駅 → 江ノ島駅", kind: "rail", minutes: 10, fare: "片道220円" }
     ],
     targetMonth: [11, 12, 1],
     seasonBlock: "11-1月期（11月進呈分）",
@@ -714,7 +715,7 @@ const PLANS = [
     oneWayMinutes: 55,
     greenCarSection: { from: "品川", to: "鎌倉", line: "横須賀線" },
     additionalTransport: [
-      { mode: "路線バス", section: "鎌倉駅 → 大塔宮・浄明寺", note: "京急バス。徒歩でも可" }
+      { mode: "路線バス（京急バス）", section: "鎌倉駅 → 大塔宮・浄明寺", kind: "bus", minutes: 10, fare: "片道240円が目安", optional: true, note: "歩いても行ける" }
     ],
     targetMonth: [11, 12],
     seasonBlock: "11-1月期（11月進呈分）",
@@ -736,7 +737,7 @@ const PLANS = [
     oneWayMinutes: 100,
     greenCarSection: { from: "上野", to: "宇都宮", line: "宇都宮線" },
     additionalTransport: [
-      { mode: "芳賀・宇都宮LRT（ライトライン）", section: "宇都宮駅東口 → 沿線", note: "任意。グリーン券の対象外" }
+      { mode: "芳賀・宇都宮LRT（ライトライン）", section: "宇都宮駅東口 → 沿線", kind: "rail", fare: "片道150〜400円", optional: true }
     ],
     targetMonth: [12, 1],
     seasonBlock: "11-1月期（11月進呈分）",
@@ -758,7 +759,7 @@ const PLANS = [
     oneWayMinutes: 100,
     greenCarSection: { from: "品川", to: "熱海", line: "東海道線" },
     additionalTransport: [
-      { mode: "伊東線（普通車）/路線バス", section: "熱海駅 → 来宮駅・熱海梅園", note: "来宮駅は伊東線で1駅。梅園は来宮駅から徒歩約10分" }
+      { mode: "JR伊東線（普通車）", section: "熱海駅 → 来宮駅", kind: "jr", minutes: 3, note: "熱海梅園は来宮駅から徒歩約10分" }
     ],
     targetMonth: [1],
     seasonBlock: "11-1月期（11月進呈分）",
@@ -801,7 +802,7 @@ const PLANS = [
     oneWayMinutes: 70,
     greenCarSection: { from: "横浜", to: "湯河原", line: "東海道線" },
     additionalTransport: [
-      { mode: "路線バス", section: "湯河原駅 → 万葉公園・奥湯河原", note: "約15〜20分。グリーン券の対象外" }
+      { mode: "路線バス", section: "湯河原駅 → 万葉公園・奥湯河原", kind: "bus", minutes: 10, fare: "片道260円まで" }
     ],
     targetMonth: [11, 12],
     seasonBlock: "11-1月期（11月進呈分）",
@@ -825,7 +826,8 @@ const PLANS = [
     greenCarSection: { from: "上野", to: "水戸", line: "常磐線" },
     greenCarNote: "昼すぎの上野発は、土浦から先がグリーン車のない列車です。帰りの水戸発は上野まで乗り通せる列車が多いので、券は帰りに使うのがおすすめです。",
     additionalTransport: [
-      { mode: "路線バス/徒歩", section: "水戸駅 → 偕楽園", note: "バス約15分、徒歩なら千波湖経由で約30分" }
+      { mode: "JR常磐線（普通車）", section: "土浦駅 → 水戸駅", kind: "jr", minutes: 50, note: "昼すぎに上野を出る行きのみ" },
+      { mode: "路線バス", section: "水戸駅 → 偕楽園", kind: "bus", minutes: 15, fare: "片道270円", optional: true, note: "歩くなら千波湖経由で約30分" }
     ],
     targetMonth: [2, 3],
     seasonBlock: "2-4月期（2月進呈分）",
@@ -849,7 +851,7 @@ const PLANS = [
     greenCarSection: { from: "新宿", to: "青梅", line: "中央線快速・青梅線" },
     greenCarNote: "立川〜青梅だけを走る列車には、グリーン車がないものがあります。東京・新宿方面へ直通する列車を選んでください。",
     additionalTransport: [
-      { mode: "青梅線（普通車）", section: "青梅駅 → 日向和田駅・沢井駅", note: "青梅駅以西はグリーン車なし" }
+      { mode: "JR青梅線（普通車）", section: "青梅駅 → 日向和田駅・沢井駅", kind: "jr", minutes: 15, note: "青梅駅より先はグリーン車なし" }
     ],
     targetMonth: [3],
     seasonBlock: "2-4月期（2月進呈分）",
@@ -891,7 +893,7 @@ const PLANS = [
     oneWayMinutes: 25,
     greenCarSection: { from: "横浜", to: "逗子", line: "横須賀線" },
     additionalTransport: [
-      { mode: "路線バス", section: "逗子駅 → 森戸神社（葉山）", note: "京急バス 約15分" }
+      { mode: "路線バス（京急バス）", section: "逗子駅 → 森戸神社（葉山）", kind: "bus", minutes: 15, fare: "片道280円" }
     ],
     targetMonth: [5, 6],
     seasonBlock: "5-7月期（5月進呈分）",
@@ -913,7 +915,7 @@ const PLANS = [
     oneWayMinutes: 110,
     greenCarSection: { from: "新宿", to: "湯河原", line: "湘南新宿ライン・東海道線" },
     additionalTransport: [
-      { mode: "路線バス", section: "湯河原駅 → 幕山公園", note: "箱根登山バス 約15分（梅の宴の期間中は臨時直通バスが出る年あり）" }
+      { mode: "路線バス", section: "湯河原駅 → 幕山公園", kind: "bus", minutes: 18, fare: "片道330円", note: "梅の宴の期間中は臨時直通バスが出る年あり" }
     ],
     targetMonth: [2, 3],
     seasonBlock: "2-4月期（2月進呈分）",
@@ -957,7 +959,7 @@ const PLANS = [
     oneWayMinutes: 45,
     greenCarSection: { from: "横浜", to: "国府津", line: "東海道線" },
     additionalTransport: [
-      { mode: "JR御殿場線", section: "国府津駅 → 下曽我駅", note: "約10分。普通列車グリーン券の対象外。Suica では下曽我駅の改札を通れないため、国府津から先のきっぷを別に用意" }
+      { mode: "JR御殿場線（普通車）", section: "国府津駅 → 下曽我駅", kind: "jr", minutes: 10, note: "JR東海の路線。Suica では下曽我駅の改札を通れないため、国府津から先のきっぷを別に用意" }
     ],
     targetMonth: [2],
     seasonBlock: "2-4月期（2月進呈分）",
@@ -979,7 +981,7 @@ const PLANS = [
     oneWayMinutes: 60,
     greenCarSection: { from: "上野", to: "古河", line: "宇都宮線" },
     additionalTransport: [
-      { mode: "バス", section: "古河駅西口 → 古河公方公園（古河総合公園）", note: "桃まつりの臨時バスは片道280円が目安（平日に運休日あり）。通常は「ぐるりん号」で約7分歩く。徒歩だと約30分" }
+      { mode: "バス", section: "古河駅西口 → 古河公方公園（古河総合公園）", kind: "bus", fare: "片道280円が目安（臨時バス）", note: "桃まつりの臨時バスは平日に運休日あり。通常は「ぐるりん号」で約7分歩く。徒歩だと約30分" }
     ],
     targetMonth: [3],
     seasonBlock: "2-4月期（2月進呈分）",
@@ -1003,8 +1005,8 @@ const PLANS = [
     greenCarSection: { from: "東京", to: "水戸", line: "常磐線" },
     greenCarNote: "日中は、水戸から先にグリーン車付きの列車がほとんどありません。券は帰りの水戸 → 上野方面で使うのがおすすめです。行きの平日朝8時台〜14時ごろの上野発は、土浦から先もグリーン車がありません。",
     additionalTransport: [
-      { mode: "常磐線（普通車）", section: "水戸駅 → 日立駅", note: "約30分。日中はグリーン車付きの列車がほとんどない" },
-      { mode: "路線バス", section: "日立駅 → かみね公園", note: "茨城交通バス 約10分、「神峰公園口」下車徒歩数分" }
+      { mode: "JR常磐線（普通車）", section: "水戸駅 → 日立駅", kind: "jr", minutes: 30, note: "日中はグリーン車付きの列車がほとんどない" },
+      { mode: "路線バス（茨城交通）", section: "日立駅 → かみね公園", kind: "bus", minutes: 10, fare: "片道200円", note: "「神峰公園口」下車徒歩数分" }
     ],
     targetMonth: [4],
     seasonBlock: "2-4月期（2月進呈分）",
@@ -1027,7 +1029,7 @@ const PLANS = [
     oneWayMinutes: 60,
     greenCarSection: { from: "東京", to: "佐倉", line: "総武快速線・総武本線" },
     additionalTransport: [
-      { mode: "路線バス/徒歩", section: "JR佐倉駅 → 佐倉城址公園・国立歴史民俗博物館", note: "公園まで徒歩約20分、博物館までバス約15分" }
+      { mode: "路線バス", section: "JR佐倉駅 → 国立歴史民俗博物館", kind: "bus", minutes: 15, optional: true, note: "佐倉城址公園へは駅から徒歩約20分" }
     ],
     targetMonth: [4],
     seasonBlock: "2-4月期（2月進呈分）",
@@ -1050,7 +1052,7 @@ const PLANS = [
     oneWayMinutes: 85,
     greenCarSection: { from: "品川", to: "成田", line: "総武快速線・成田線" },
     additionalTransport: [
-      { mode: "路線バス", section: "JR成田駅 → さくらの山", note: "「航空博物館」行きで「さくらの山」下車、徒歩すぐ。本数が少ないので時刻を事前に確認" }
+      { mode: "路線バス", section: "JR成田駅 → さくらの山", kind: "bus", note: "「航空博物館」行き。本数が少ないので時刻を事前に確認" }
     ],
     targetMonth: [3, 4],
     seasonBlock: "2-4月期（2月進呈分）",
@@ -1073,8 +1075,8 @@ const PLANS = [
     oneWayMinutes: 115,
     greenCarSection: { from: "新宿", to: "高崎", line: "湘南新宿ライン・高崎線" },
     additionalTransport: [
-      { mode: "JR両毛線", section: "高崎駅 → 前橋駅", note: "約15分、普通車" },
-      { mode: "周遊バス", section: "前橋駅南口 → 赤城南面千本桜（ぐんまフラワーパーク+経由）", note: "「赤城南麓花めぐり号」。まつり期間の土日のみ運行。大人2,000円（現金のみ）が目安" }
+      { mode: "JR両毛線（普通車）", section: "高崎駅 → 前橋駅", kind: "jr", minutes: 15 },
+      { mode: "周遊バス", section: "前橋駅南口 → 赤城南面千本桜（ぐんまフラワーパーク+経由）", kind: "bus", fare: "大人2,000円が目安（現金のみ）", note: "「赤城南麓花めぐり号」。まつり期間の土日のみ運行" }
     ],
     targetMonth: [4],
     seasonBlock: "2-4月期（2月進呈分）",
@@ -1097,7 +1099,7 @@ const PLANS = [
     oneWayMinutes: 45,
     greenCarSection: { from: "上野", to: "鴻巣", line: "高崎線" },
     additionalTransport: [
-      { mode: "タクシー・バス", section: "鴻巣駅 → 荒川河川敷（ポピー畑）", note: "駅から距離があるため、平日はタクシーか市のバスを利用。花まつりの週末は無料シャトルバスが出る" }
+      { mode: "タクシー・バス", section: "鴻巣駅 → 荒川河川敷（ポピー畑）", kind: "bus", note: "駅から距離があるため、平日はタクシーか市のバスを利用。花まつりの週末は無料シャトルバスが出る" }
     ],
     targetMonth: [5],
     seasonBlock: "5-7月期（5月進呈分）",
@@ -1121,7 +1123,8 @@ const PLANS = [
     greenCarSection: { from: "上野", to: "前橋", line: "高崎線" },
     greenCarNote: "行きは高崎で両毛線の普通車に乗り換えます。帰りの前橋発は、16時13分・18時15分・19時13分ごろに高崎線へ直通するグリーン車付きの列車があり、上野まで乗り通せます。",
     additionalTransport: [
-      { mode: "路線バス", section: "前橋駅 → 敷島公園（老人センター入口）", note: "関越交通バス 約20分、下車後すぐ" }
+      { mode: "JR両毛線（普通車）", section: "高崎駅 → 前橋駅", kind: "jr", minutes: 15, note: "行きのみ。帰りの直通列車は前橋からグリーン車に乗れる" },
+      { mode: "路線バス（関越交通）", section: "前橋駅 → 敷島公園（老人センター入口）", kind: "bus", minutes: 20, fare: "片道300円が目安" }
     ],
     targetMonth: [5, 6],
     seasonBlock: "5-7月期（5月進呈分）",
@@ -1144,7 +1147,7 @@ const PLANS = [
     oneWayMinutes: 70,
     greenCarSection: { from: "新宿", to: "行田", line: "湘南新宿ライン・高崎線" },
     additionalTransport: [
-      { mode: "バス", section: "行田駅 → 古代蓮の里", note: "市内循環バスで約20分。蓮の開花期は臨時シャトルバス（約15分）が出る年あり" }
+      { mode: "バス", section: "行田駅 → 古代蓮の里", kind: "bus", minutes: 20, fare: "片道200円", note: "蓮の開花期は臨時シャトルバス（約15分）が出る年あり" }
     ],
     targetMonth: [6, 7],
     seasonBlock: "5-7月期（5月進呈分）",
@@ -1168,7 +1171,7 @@ const PLANS = [
     greenCarSection: { from: "東京", to: "水戸", line: "常磐線" },
     greenCarNote: "行きは、平日の朝8時台〜14時ごろの上野発だと、土浦から先はグリーン車のない列車になります。帰りの水戸15時半ごろ以降の上野方面なら乗り通せるので、券は帰りに使うのがおすすめです。行きに使うなら、上野7時2分ごろまでの直通列車で。",
     additionalTransport: [
-      { mode: "路線バス", section: "水戸駅 → 保和苑", note: "約15分、「保和苑入口」下車すぐ" }
+      { mode: "路線バス", section: "水戸駅 → 保和苑入口", kind: "bus", minutes: 15 }
     ],
     targetMonth: [6],
     seasonBlock: "5-7月期（5月進呈分）",
@@ -1213,7 +1216,7 @@ const PLANS = [
     greenCarSection: { from: "新宿", to: "河辺", line: "中央線快速・青梅線" },
     greenCarNote: "立川〜青梅だけを走る列車には、グリーン車がないものがあります。東京・新宿方面へ直通する列車を選んでください。",
     additionalTransport: [
-      { mode: "路線バス", section: "河辺駅 → 塩船観音入口", note: "約10分、下車後徒歩約10分" }
+      { mode: "路線バス", section: "河辺駅 → 塩船観音入口", kind: "bus", minutes: 7, fare: "片道230円", note: "下車後徒歩約10分" }
     ],
     targetMonth: [4, 5],
     seasonBlock: ["2-4月期（2月進呈分）", "5-7月期（5月進呈分）"],
@@ -1235,8 +1238,8 @@ const PLANS = [
     oneWayMinutes: 75,
     greenCarSection: { from: "横浜", to: "千葉", line: "横須賀・総武快速線" },
     additionalTransport: [
-      { mode: "JR総武本線", section: "千葉駅 → 成東駅", note: "約50分。日中はグリーン車なし" },
-      { mode: "路線バス", section: "成東駅 → 成東海岸", note: "京成バス 約20分、下車後徒歩5〜10分" }
+      { mode: "JR総武本線（普通車）", section: "千葉駅 → 成東駅", kind: "jr", minutes: 50 },
+      { mode: "路線バス（京成バス）", section: "成東駅 → 成東海岸", kind: "bus", minutes: 20, note: "下車後徒歩5〜10分" }
     ],
     targetMonth: [6, 7],
     seasonBlock: "5-7月期（5月進呈分）",
@@ -1300,7 +1303,7 @@ const PLANS = [
     oneWayMinutes: 110,
     greenCarSection: { from: "上野", to: "高崎", line: "高崎線" },
     additionalTransport: [
-      { mode: "JR信越線", section: "高崎駅 → 群馬八幡駅", note: "グリーン車なし。下車後、達磨寺まで徒歩約18分" }
+      { mode: "JR信越本線（普通車）", section: "高崎駅 → 群馬八幡駅", kind: "jr", minutes: 6, note: "達磨寺まで駅から徒歩約18分" }
     ],
     targetMonth: [1],
     seasonBlock: "11-1月期（11月進呈分）",
@@ -1345,7 +1348,7 @@ const PLANS = [
     greenCarSection: { from: "東京", to: "上総一ノ宮", line: "総武快速線・外房線" },
     greenCarNote: "総武快速線からの直通は、下りが朝と14時台後半以降、上りが朝・昼前と16時すぎ以降に限られます。京葉線回りの快速にはグリーン車がありません。",
     additionalTransport: [
-      { mode: "JR外房線", section: "上総一ノ宮駅 → 東浪見駅", note: "釣ヶ崎海岸へ行く場合。グリーン車なし。本数が少ないので時刻を確認" }
+      { mode: "JR外房線（普通車）", section: "上総一ノ宮駅 → 東浪見駅", kind: "jr", minutes: 4, optional: true, note: "釣ヶ崎海岸へ行く場合。本数が少ないので時刻を確認" }
     ],
     targetMonth: [12, 1],
     seasonBlock: "11-1月期（11月進呈分）",
@@ -1369,8 +1372,8 @@ const PLANS = [
     greenCarSection: { from: "上野", to: "水戸", line: "常磐線" },
     greenCarNote: "行きは、平日の朝8時台〜14時ごろの上野発だと、土浦から先はグリーン車のない列車になります。帰りの水戸15時半ごろ以降の上野方面なら乗り通せるので、券は帰りに使うのがおすすめです。行きに使うなら、上野7時2分ごろまでの直通列車で。",
     additionalTransport: [
-      { mode: "鹿島臨海鉄道", section: "水戸駅 → 大洗駅", note: "グリーン券の対象外" },
-      { mode: "路線バス", section: "大洗駅 → 大洗磯前神社下", note: "約15分" }
+      { mode: "鹿島臨海鉄道", section: "水戸駅 → 大洗駅", kind: "rail", minutes: 15, fare: "片道420円", note: "交通系ICカードは使えない" },
+      { mode: "路線バス", section: "大洗駅 → 大洗磯前神社下", kind: "bus", minutes: 15, fare: "片道270円" }
     ],
     targetMonth: [12, 1, 2],
     seasonBlock: ["11-1月期（11月進呈分）", "2-4月期（2月進呈分）"],
@@ -1393,7 +1396,7 @@ const PLANS = [
     oneWayMinutes: 60,
     greenCarSection: { from: "東京", to: "鎌倉", line: "横須賀線" },
     additionalTransport: [
-      { mode: "路線バス", section: "鎌倉駅 → 天神前・大塔宮", note: "約8分。徒歩でも可" }
+      { mode: "路線バス（京急バス）", section: "鎌倉駅 → 天神前・大塔宮", kind: "bus", minutes: 8, fare: "片道240円が目安", optional: true, note: "歩いても行ける" }
     ],
     targetMonth: [2],
     seasonBlock: "2-4月期（2月進呈分）",
@@ -1416,7 +1419,7 @@ const PLANS = [
     oneWayMinutes: 60,
     greenCarSection: { from: "新宿", to: "藤沢", line: "湘南新宿ライン" },
     additionalTransport: [
-      { mode: "江ノ島電鉄", section: "藤沢駅 → 江ノ島駅", note: "約10分。グリーン券の対象外" }
+      { mode: "江ノ電", section: "藤沢駅 → 江ノ島駅", kind: "rail", minutes: 10, fare: "片道220円" }
     ],
     targetMonth: [2],
     seasonBlock: "2-4月期（2月進呈分）",
@@ -1439,8 +1442,8 @@ const PLANS = [
     oneWayMinutes: 100,
     greenCarSection: { from: "品川", to: "熱海", line: "東海道線" },
     additionalTransport: [
-      { mode: "JR伊東線", section: "熱海駅 → 伊東駅", note: "約25分。朝の直通グリーン車はなく普通車で移動" },
-      { mode: "伊豆急行", section: "伊東駅 → 河津駅", note: "約1時間、片道1,580円。グリーン券の対象外" }
+      { mode: "JR伊東線（普通車）", section: "熱海駅 → 伊東駅", kind: "jr", minutes: 25, note: "朝の直通グリーン車はない" },
+      { mode: "伊豆急行", section: "伊東駅 → 河津駅", kind: "rail", minutes: 60, fare: "片道1,580円" }
     ],
     targetMonth: [2, 3],
     seasonBlock: "2-4月期（2月進呈分）",
@@ -1462,7 +1465,7 @@ const PLANS = [
     oneWayMinutes: 85,
     greenCarSection: { from: "東京", to: "小山", line: "宇都宮線" },
     additionalTransport: [
-      { mode: "JR両毛線", section: "小山駅 → あしかがフラワーパーク駅", note: "約35分。グリーン車なし。駅から徒歩約3分" }
+      { mode: "JR両毛線（普通車）", section: "小山駅 → あしかがフラワーパーク駅", kind: "jr", minutes: 35, note: "駅から徒歩約3分" }
     ],
     targetMonth: [4, 5],
     seasonBlock: ["2-4月期（2月進呈分）", "5-7月期（5月進呈分）"],
@@ -1485,7 +1488,7 @@ const PLANS = [
     oneWayMinutes: 65,
     greenCarSection: { from: "横浜", to: "真鶴", line: "東海道線" },
     additionalTransport: [
-      { mode: "路線バス", section: "真鶴駅 → ケープ真鶴（真鶴岬）", note: "約15〜20分。本数が少ないので時刻を確認" }
+      { mode: "路線バス", section: "真鶴駅 → ケープ真鶴（真鶴岬）", kind: "bus", minutes: 20, note: "本数が少ないので時刻を確認" }
     ],
     targetMonth: [4, 5],
     seasonBlock: ["2-4月期（2月進呈分）", "5-7月期（5月進呈分）"],
@@ -1549,8 +1552,8 @@ const PLANS = [
     oneWayMinutes: 110,
     greenCarSection: { from: "上野", to: "宇都宮", line: "宇都宮線" },
     additionalTransport: [
-      { mode: "JR日光線", section: "宇都宮駅 → 日光駅", note: "約45分。グリーン車なし" },
-      { mode: "世界遺産めぐりバス", section: "日光駅 → 表参道", note: "約10分、下車後徒歩約2分" }
+      { mode: "JR日光線（普通車）", section: "宇都宮駅 → 日光駅", kind: "jr", minutes: 45 },
+      { mode: "世界遺産めぐりバス", section: "日光駅 → 表参道", kind: "bus", minutes: 10, fare: "片道350円", note: "下車後徒歩約2分" }
     ],
     targetMonth: [7, 8, 9],
     seasonBlock: ["5-7月期（5月進呈分）", "8-10月期（8月進呈分）"],
@@ -1573,7 +1576,7 @@ const PLANS = [
     oneWayMinutes: 40,
     greenCarSection: { from: "横浜", to: "大磯", line: "東海道線" },
     additionalTransport: [
-      { mode: "路線バス", section: "大磯駅 → 城山公園前", note: "「二宮駅行」「国府津駅行」など。下車後徒歩約5分" }
+      { mode: "路線バス", section: "大磯駅 → 城山公園前", kind: "bus", minutes: 6, fare: "片道230円", note: "「二宮駅行」「国府津駅行」など。下車後徒歩約5分" }
     ],
     targetMonth: [8, 9, 10],
     seasonBlock: "8-10月期（8月進呈分）",
@@ -1596,8 +1599,8 @@ const PLANS = [
     greenCarSection: { from: "横浜", to: "久里浜", line: "横須賀線" },
     greenCarNote: "逗子どまりの列車も多いので、久里浜まで行く列車を選んでください（昼間は1時間に1本ほど）。逗子〜久里浜だけを走る列車には、グリーン車がないことがあります。",
     additionalTransport: [
-      { mode: "京急バス", section: "JR久里浜駅 → 久里浜港", note: "約10分、280円" },
-      { mode: "東京湾フェリー", section: "久里浜港 → 金谷港", note: "約40分、大人片道1,100円" }
+      { mode: "路線バス（京急バス）", section: "JR久里浜駅 → 久里浜港", kind: "bus", minutes: 10, fare: "片道280円" },
+      { mode: "東京湾フェリー", section: "久里浜港 → 金谷港", kind: "boat", minutes: 40, fare: "大人片道1,100円" }
     ],
     targetMonth: [9, 10],
     seasonBlock: "8-10月期（8月進呈分）",
@@ -1640,7 +1643,7 @@ const PLANS = [
     oneWayMinutes: 75,
     greenCarSection: { from: "東京", to: "土浦", line: "常磐線" },
     additionalTransport: [
-      { mode: "シャトルバス", section: "土浦駅東口 → 学園大橋（会場）", note: "約10分、大人片道400円が目安。徒歩なら約30分" }
+      { mode: "シャトルバス", section: "土浦駅東口 → 学園大橋（会場）", kind: "bus", minutes: 10, fare: "大人片道400円が目安", optional: true, note: "徒歩なら約30分" }
     ],
     targetMonth: [11],
     seasonBlock: "11-1月期（11月進呈分）",
@@ -1663,7 +1666,7 @@ const PLANS = [
     oneWayMinutes: 110,
     greenCarSection: { from: "上野", to: "高崎", line: "高崎線" },
     additionalTransport: [
-      { mode: "上信電鉄", section: "高崎駅 → 上州富岡駅", note: "約40分。グリーン券の対象外。下車後徒歩約10〜15分" }
+      { mode: "上信電鉄", section: "高崎駅 → 上州富岡駅", kind: "rail", minutes: 40, fare: "片道810円", note: "見学料込みの往復割引券は2,200円。下車後徒歩約10〜15分" }
     ],
     targetMonth: [2, 3],
     seasonBlock: "2-4月期（2月進呈分）",
@@ -1686,7 +1689,7 @@ const PLANS = [
     oneWayMinutes: 75,
     greenCarSection: { from: "新宿", to: "小山", line: "湘南新宿ライン（宇都宮線直通）" },
     additionalTransport: [
-      { mode: "JR両毛線", section: "小山駅 → 栃木駅", note: "2駅。グリーン車なし" }
+      { mode: "JR両毛線（普通車）", section: "小山駅 → 栃木駅", kind: "jr", minutes: 12 }
     ],
     targetMonth: [4, 5],
     seasonBlock: ["2-4月期（2月進呈分）", "5-7月期（5月進呈分）"],
@@ -1709,7 +1712,7 @@ const PLANS = [
     oneWayMinutes: 60,
     greenCarSection: { from: "上野", to: "熊谷", line: "高崎線" },
     additionalTransport: [
-      { mode: "秩父鉄道", section: "熊谷駅 → 長瀞駅", note: "約50分、片道850円が目安。グリーン券の対象外" }
+      { mode: "秩父鉄道", section: "熊谷駅 → 長瀞駅", kind: "rail", minutes: 50, fare: "片道850円が目安" }
     ],
     targetMonth: [5, 6, 7],
     seasonBlock: "5-7月期（5月進呈分）",
@@ -1732,8 +1735,8 @@ const PLANS = [
     oneWayMinutes: 75,
     greenCarSection: { from: "東京", to: "成田", line: "総武快速線・成田線" },
     additionalTransport: [
-      { mode: "JR成田線（銚子方面）", section: "成田駅 → 佐原駅", note: "約30分。グリーン車なし" },
-      { mode: "シャトルバス", section: "佐原駅 → 水郷佐原あやめパーク", note: "まつり期間中に運行。約25分、大人600円が目安" }
+      { mode: "JR成田線（普通車・銚子方面）", section: "成田駅 → 佐原駅", kind: "jr", minutes: 30 },
+      { mode: "シャトルバス", section: "佐原駅 → 水郷佐原あやめパーク", kind: "bus", minutes: 25, fare: "大人600円が目安", note: "まつり期間中に運行" }
     ],
     targetMonth: [6],
     seasonBlock: "5-7月期（5月進呈分）",
@@ -1756,7 +1759,7 @@ const PLANS = [
     oneWayMinutes: 110,
     greenCarSection: { from: "上野", to: "高崎", line: "高崎線" },
     additionalTransport: [
-      { mode: "JR信越本線", section: "高崎駅 → 横川駅", note: "約35分。グリーン車なし。横川駅から徒歩約3分" }
+      { mode: "JR信越本線（普通車）", section: "高崎駅 → 横川駅", kind: "jr", minutes: 35, note: "横川駅から徒歩約3分" }
     ],
     targetMonth: [7, 8],
     seasonBlock: ["5-7月期（5月進呈分）", "8-10月期（8月進呈分）"],
@@ -1780,8 +1783,8 @@ const PLANS = [
     greenCarSection: { from: "新宿", to: "大月", line: "中央線快速" },
     greenCarNote: "大月まで直通する列車は限られます。2027年3月13日の改正で、東京8時発（平日）・8時8分発（土休日）が大月行きになる予定です。帰りも「東京行き」を選んでください。高尾どまりの列車には、グリーン車がないことがあります。",
     additionalTransport: [
-      { mode: "JR中央本線", section: "大月駅 → 勝沼ぶどう郷駅", note: "約25分、普通列車。グリーン車なし" },
-      { mode: "タクシー", section: "勝沼ぶどう郷駅 → ぶどうの丘", note: "約5分。徒歩は坂道を約15〜20分" }
+      { mode: "JR中央本線（普通車）", section: "大月駅 → 勝沼ぶどう郷駅", kind: "jr", minutes: 25 },
+      { mode: "タクシー", section: "勝沼ぶどう郷駅 → ぶどうの丘", kind: "other", minutes: 5, optional: true, note: "徒歩は坂道を約15〜20分" }
     ],
     targetMonth: [9, 10],
     seasonBlock: "8-10月期（8月進呈分）",
@@ -1805,8 +1808,8 @@ const PLANS = [
     greenCarSection: { from: "上野", to: "友部", line: "常磐線" },
     greenCarNote: "行きは、平日の朝8時台〜14時ごろの上野発だと、土浦から先はグリーン車のない列車になります。帰りの友部16時ごろ以降の上野方面なら乗り通せるので、券は帰りに使うのがおすすめです。行きに使うなら、上野7時2分ごろまでの直通列車で。",
     additionalTransport: [
-      { mode: "JR水戸線", section: "友部駅 → 笠間駅", note: "2駅目。グリーン車なし。笠間駅から神社まで徒歩約20分" },
-      { mode: "かさま観光周遊バス", section: "友部駅・笠間駅 → 稲荷神社", note: "1日券500円が目安。まつり期間中は毎日運行" }
+      { mode: "JR水戸線（普通車）", section: "友部駅 → 笠間駅", kind: "jr", minutes: 10, note: "笠間駅から神社まで徒歩約20分" },
+      { mode: "かさま観光周遊バス", section: "友部駅・笠間駅 → 稲荷神社", kind: "bus", fare: "1日券500円が目安", optional: true, note: "まつり期間中は毎日運行" }
     ],
     targetMonth: [10, 11],
     seasonBlock: ["8-10月期（8月進呈分）", "11-1月期（11月進呈分）"],
@@ -1821,6 +1824,168 @@ const PLANS = [
     officialUrl: "https://www.ibarakiguide.jp/event.php?mode=detail&code=753",
     lastVerified: "2026-12-24",
     region: "茨城"
+  },
+  {
+    id: "ueno-iwatsuki-02",
+    baseStations: ["上野"],
+    destinationStation: "岩槻",
+    oneWayMinutes: 30,
+    greenCarSection: { from: "上野", to: "大宮", line: "宇都宮線・高崎線" },
+    additionalTransport: [
+      { mode: "東武アーバンパークライン", section: "大宮駅 → 岩槻駅", kind: "rail", minutes: 11, fare: "片道210円" }
+    ],
+    targetMonth: [2, 3],
+    seasonBlock: "2-4月期（2月進呈分）",
+    title: "人形のまち岩槻 雛めぐりと人形博物館",
+    type: "午後休",
+    route: "宇都宮線・高崎線（普通列車のグリーン車）＋ 東武アーバンパークライン",
+    duration: "片道：約30分（グリーン車区間）＋ 約11分",
+    budget: "現地予算：2,000〜3,000円程度（電車・観覧料・夕食込み）",
+    description: "人形づくりの街・岩槻を歩く午後休プラン。例年2月3週目ごろ〜3月1週目ごろの「まちかど雛めぐり」では、駅東口の商店街の約60店に雛人形が並び、無料で見て回れます。駅から徒歩約10分の岩槻人形博物館は9〜17時（入館は16時半まで）、観覧料は300円が基本で、展覧会によって変わります。月曜は休み（祝日は開館）。時期が合わなければ、博物館と、江戸時代の藩校「遷喬館」の見学を中心にどうぞ。",
+    spots: ["岩槻人形博物館", "まちかど雛めぐり（期間中）", "遷喬館"],
+    scheduleSample: "13:00 上野駅発 → 13:30 大宮駅着・東武線に乗り換え → 14:00 岩槻駅着 → 14:15 岩槻人形博物館 → 15:30 雛めぐり・遷喬館 → 17:00 岩槻駅発 → 17:30 大宮駅周辺で夕食 → 19:00 大宮駅発 → 19:30 上野駅着",
+    officialUrl: "https://visitsaitamacity.jp/spots/128",
+    lastVerified: "2026-12-24",
+    region: "埼玉"
+  },
+  {
+    id: "ueno-tatebayashi-04",
+    baseStations: ["上野"],
+    destinationStation: "館林",
+    oneWayMinutes: 50,
+    greenCarSection: { from: "上野", to: "久喜", line: "宇都宮線" },
+    additionalTransport: [
+      { mode: "東武伊勢崎線", section: "久喜駅 → 館林駅", kind: "rail", minutes: 30, fare: "片道430円" },
+      { mode: "路線バス", section: "館林駅東口 → つつじが岡公園", kind: "bus", minutes: 11, fare: "片道200円", optional: true, note: "本数が少ない。歩くと約40分。見頃の土日祝は臨時シャトルバス（大人300円）が出る年もある" }
+    ],
+    targetMonth: [4],
+    seasonBlock: "2-4月期（2月進呈分）",
+    title: "館林・つつじが岡公園のつつじ",
+    type: "全休",
+    route: "宇都宮線（普通列車のグリーン車）＋ 東武伊勢崎線",
+    duration: "片道：約50分（グリーン車区間）＋ 約30分",
+    budget: "現地予算：3,500〜4,500円程度（電車・入園料・昼食込み）",
+    description: "古木のつつじが園内を埋める、館林の名所へ行く全休プラン。見頃は例年4月中旬〜下旬です。入園料は花の咲き具合で変わり、最盛期は大人1,000円、咲き始めや盛りを過ぎたころは200〜600円。上野から久喜までグリーン車に乗り、東武線に1回乗り換えるだけで着きます。開花が早い年もあるので、公園の開花情報を見てから出かけましょう。",
+    spots: ["つつじが岡公園", "館林駅周辺の街歩き"],
+    scheduleSample: "08:30 上野駅発 → 09:20 久喜駅着・東武線に乗り換え → 10:10 館林駅着 → バスかタクシーで公園へ → 10:45 つつじが岡公園 → 13:00 昼食 → 14:30 館林駅周辺を散策 → 15:30 館林駅発 → 16:20 久喜駅発 → 17:10 上野駅着",
+    officialUrl: "https://www.city.tatebayashi.gunma.jp/tsutsuji/090/20201224195047.html",
+    lastVerified: "2026-12-24",
+    region: "群馬"
+  },
+  {
+    id: "shinjuku-shimoyoshida-04",
+    baseStations: ["新宿"],
+    destinationStation: "下吉田",
+    oneWayMinutes: 100,
+    greenCarSection: { from: "新宿", to: "大月", line: "中央線快速" },
+    greenCarNote: "大月まで直通する列車は限られます。2027年3月13日の改正で、東京8時発（平日）・8時8分発（土休日）が大月行きになる予定です。帰りも「東京行き」を選んでください。高尾どまりの列車には、グリーン車がないことがあります。",
+    additionalTransport: [
+      { mode: "富士急行線", section: "大月駅 → 下吉田駅", kind: "rail", minutes: 41, fare: "片道980円", note: "普通列車の場合。特急は別に特急料金がかかる" }
+    ],
+    targetMonth: [4],
+    seasonBlock: "2-4月期（2月進呈分）",
+    title: "五重塔と桜と富士山 新倉山浅間公園へ",
+    type: "全休",
+    route: "中央線快速（普通列車のグリーン車）＋ 富士急行線",
+    duration: "片道：約1時間40分（グリーン車区間）＋ 約41分",
+    budget: "現地予算：3,500〜4,500円程度（富士急行線の往復・昼食込み）",
+    description: "桜と五重塔の向こうに富士山が見える、新倉山浅間公園の展望デッキを目指す全休プラン。桜の見頃は4月上旬〜中旬が目安です。入園は無料。下吉田駅から歩いて約15〜20分、そこから展望デッキまでは398段の階段を登ります（坂道もあり）。桜の時期は混み合い、展望デッキで入場待ちが出ることもあるので、時間に余裕を持って出かけましょう。",
+    spots: ["新倉山浅間公園", "忠霊塔（五重塔）", "下吉田の街歩き"],
+    scheduleSample: "08:15 新宿駅発（大月行き） → 09:55 大月駅着・富士急行線に乗り換え → 11:00 下吉田駅着 → 11:20 新倉山浅間公園へ → 13:00 街なかで昼食 → 14:30 下吉田の街を散策 → 15:15 下吉田駅発 → 16:13 大月駅発（グリーン車） → 17:50 新宿駅着",
+    lastVerified: "2026-12-24",
+    region: "山梨"
+  },
+  {
+    id: "tokyo-chibazoo-05",
+    baseStations: ["東京"],
+    destinationStation: "動物公園",
+    oneWayMinutes: 40,
+    greenCarSection: { from: "東京", to: "千葉", line: "総武快速線" },
+    additionalTransport: [
+      { mode: "千葉都市モノレール", section: "千葉駅 → 動物公園駅", kind: "rail", minutes: 12, fare: "片道340円", note: "動物公園は駅のすぐ前" }
+    ],
+    targetMonth: [5, 6],
+    seasonBlock: "5-7月期（5月進呈分）",
+    title: "モノレールで行く 千葉市動物公園",
+    type: "全休",
+    route: "総武快速線（普通列車のグリーン車）＋ 千葉都市モノレール",
+    duration: "片道：約40分（グリーン車区間）＋ 約12分",
+    budget: "現地予算：3,000〜4,000円程度（モノレール・入園料・昼食込み）",
+    description: "総武快速線のグリーン車とモノレールを乗り継ぐ、親子にも向いた全休プラン。千葉市動物公園は9時半〜16時半（入園は16時まで）、水曜休み（祝日の場合は翌日）。入園料は高校生以上800円で、中学生以下は無料です。レールの下にぶら下がって走るモノレールの眺めも楽しみのひとつ。暑さが本格的になる前の5〜6月がおすすめです。",
+    spots: ["千葉市動物公園", "千葉都市モノレール", "千葉駅周辺"],
+    scheduleSample: "09:00 東京駅発 → 09:40 千葉駅着・モノレールに乗り換え → 10:10 動物公園駅着 → 10:20 千葉市動物公園・園内で昼食 → 14:30 動物公園駅発 → 15:00 千葉駅周辺で休憩 → 16:00 千葉駅発 → 16:40 東京駅着",
+    officialUrl: "https://www.city.chiba.jp/zoo/guide/index.html",
+    lastVerified: "2026-12-24",
+    region: "千葉"
+  },
+  {
+    id: "ueno-ryugasaki-06",
+    baseStations: ["上野"],
+    destinationStation: "竜ヶ崎",
+    oneWayMinutes: 55,
+    greenCarSection: { from: "上野", to: "龍ケ崎市", line: "常磐線" },
+    additionalTransport: [
+      { mode: "関東鉄道 竜ヶ崎線", section: "佐貫駅 → 竜ヶ崎駅", kind: "rail", minutes: 7, fare: "片道250円", note: "佐貫駅はJR龍ケ崎市駅から徒歩約3分" }
+    ],
+    targetMonth: [6, 7],
+    seasonBlock: "5-7月期（5月進呈分）",
+    title: "小さなローカル線で行く 龍ケ崎コロッケの食べ歩き",
+    type: "午後休",
+    route: "常磐線（普通列車のグリーン車）＋ 関東鉄道竜ヶ崎線",
+    duration: "片道：約55分（グリーン車区間）＋ 約7分",
+    budget: "現地予算：2,000〜3,000円程度（電車・コロッケ・夕食込み）",
+    description: "1両だけで走ることの多い、全長4.5kmの竜ヶ崎線に乗って、龍ケ崎名物のコロッケを食べに行く午後休プラン。竜ヶ崎駅から歩いて約20分の髙橋肉店（10〜19時、水曜休み）などで、注文を受けてから揚げるコロッケを味わえます。店ごとに休みが違うので、行きたい店は先に確認しておきましょう。帰りは龍ケ崎市駅からグリーン車で上野まで約1時間です。",
+    spots: ["関東鉄道 竜ヶ崎線", "龍ケ崎コロッケ", "竜ヶ崎の街歩き"],
+    scheduleSample: "13:30 上野駅発 → 14:25 龍ケ崎市駅着・佐貫駅で竜ヶ崎線に乗り換え → 14:50 竜ヶ崎駅着 → 15:15 コロッケの食べ歩き → 16:30 街なかを散策 → 17:30 早めの夕食 → 18:30 竜ヶ崎駅発 → 19:00 龍ケ崎市駅発 → 19:55 上野駅着",
+    officialUrl: "https://www.city.ryugasaki.ibaraki.jp/kanko/kankokyokai/kankospot/shisetu/2013091801461.html",
+    lastVerified: "2026-12-24",
+    region: "茨城"
+  },
+  {
+    id: "ueno-nakaminato-08",
+    baseStations: ["上野"],
+    destinationStation: "那珂湊",
+    oneWayMinutes: 130,
+    greenCarSection: { from: "上野", to: "勝田", line: "常磐線" },
+    greenCarNote: "行きは、平日の朝8時台〜14時ごろの上野発だと、土浦から先はグリーン車のない列車になります。帰りの勝田15時半ごろ以降の上野方面なら乗り通せるので、券は帰りに使うのがおすすめです。行きに使うなら、上野7時2分ごろまでの直通列車で。",
+    additionalTransport: [
+      { mode: "ひたちなか海浜鉄道 湊線", section: "勝田駅 → 那珂湊駅", kind: "rail", minutes: 14, fare: "片道350円" }
+    ],
+    targetMonth: [8, 9],
+    seasonBlock: "8-10月期（8月進呈分）",
+    title: "ひたちなか海浜鉄道で行く 那珂湊おさかな市場",
+    type: "全休",
+    route: "常磐線（普通列車のグリーン車）＋ ひたちなか海浜鉄道",
+    duration: "片道：約2時間10分（グリーン車区間）＋ 約14分",
+    budget: "現地予算：3,500〜5,000円程度（電車・海鮮の昼食込み）",
+    description: "勝田から海へ向かうローカル線に乗り、那珂湊おさかな市場で海鮮を味わう全休プラン。市場は那珂湊駅から歩いて約10分。店ごとに違いますが、平日は10時前後〜16時前後、土日祝は8時台から開く店が多く、全店がそろって休む日は基本的にありません。昼どきと休日は混むので、早めの昼食がおすすめです。帰りは勝田から上野まで、約2時間のグリーン車でひと休みできます。",
+    spots: ["那珂湊おさかな市場", "ひたちなか海浜鉄道 湊線", "那珂湊の街歩き"],
+    scheduleSample: "08:14 上野駅発（土浦から先は普通車） → 10:25 勝田駅着・湊線に乗り換え → 11:00 那珂湊駅着 → 11:15 おさかな市場で海鮮の昼食 → 13:00 港と街なかを散策 → 14:45 那珂湊駅発 → 16:00 勝田駅発（グリーン車） → 18:10 上野駅着",
+    officialUrl: "https://www.city.hitachinaka.lg.jp/business/kankoshinko/1002713/1002719.html",
+    lastVerified: "2026-12-24",
+    region: "茨城"
+  },
+  {
+    id: "shinjuku-tamazoo-10",
+    baseStations: ["新宿"],
+    destinationStation: "多摩動物公園",
+    oneWayMinutes: 35,
+    greenCarSection: { from: "新宿", to: "立川", line: "中央線快速" },
+    additionalTransport: [
+      { mode: "多摩モノレール", section: "立川北駅 → 多摩動物公園駅", kind: "rail", minutes: 15, fare: "片道320円", note: "立川北駅はJR立川駅から歩いてすぐ。動物公園は駅の近く" }
+    ],
+    targetMonth: [10, 11],
+    seasonBlock: ["8-10月期（8月進呈分）", "11-1月期（11月進呈分）"],
+    title: "多摩モノレールで行く 秋の多摩動物公園",
+    type: "全休",
+    route: "中央線快速（普通列車のグリーン車）＋ 多摩モノレール",
+    duration: "片道：約35分（グリーン車区間）＋ 約15分",
+    budget: "現地予算：2,500〜3,500円程度（モノレール・入園料・昼食込み）",
+    description: "丘陵の地形を生かした広い園内を歩く、秋の全休プラン。多摩動物公園は9時半〜17時（入園は16時まで）、水曜休み（祝日の場合は翌日）。入園料は一般600円、小学生以下は無料です。坂道が多いので歩きやすい靴で。涼しくなる10〜11月は、園内をゆっくり回るのに向いています。",
+    spots: ["多摩動物公園", "多摩モノレールの車窓", "立川駅周辺"],
+    scheduleSample: "09:00 新宿駅発 → 09:35 立川駅着・モノレールに乗り換え → 10:10 多摩動物公園駅着 → 10:15 多摩動物公園・園内で昼食 → 15:00 多摩動物公園駅発 → 15:30 立川駅周辺で休憩 → 16:30 立川駅発 → 17:05 新宿駅着",
+    lastVerified: "2026-12-24",
+    region: "東京"
   }
 ];
 

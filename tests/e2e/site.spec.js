@@ -2,6 +2,7 @@
 const { test, expect } = require('@playwright/test');
 const { PLANS } = require('../../docs/js/data.js');
 const { FEATURES } = require('../../docs/js/features.js');
+const { accessType } = require('../../docs/js/access.js');
 
 const at = (iso) => new Date(`${iso}+09:00`);
 
@@ -179,4 +180,25 @@ test('どのカードにもグリーン車に乗る区間が出て、注意が�
   await expect(page.locator('.js-cards .card__green-note')).toHaveText(
     PLANS.filter((p) => p.greenCarNote).map((p) => p.greenCarNote),
   );
+});
+
+test('グリーン車を降りたあとの行き方で、発駅・特集と重ねて絞り込める', async ({ page }) => {
+  await open(page);
+  const plansOf = (type, list = PLANS) => list.filter((p) => accessType(p) === type);
+  for (const type of ['jr', 'rail', 'bus']) {
+    await page.locator(`.js-access-filter [data-access="${type}"]`).click();
+    await expect(cards(page)).toHaveCount(plansOf(type).length);
+  }
+  await page.locator('.js-access-filter [data-access="rail"]').click();
+  await page.locator('.js-station-toggle [data-station="上野"]').click();
+  const ueno = plansOf('rail').filter((p) => p.baseStations.includes('上野'));
+  await expect(cards(page)).toHaveCount(ueno.length);
+
+  await page.locator('.js-feature-filter [data-feature="longride"]').click();
+  const longride = FEATURES.find((f) => f.id === 'longride');
+  await expect(cards(page)).toHaveCount(ueno.filter((p) => longride?.picks.some((x) => x.plan === p.id)).length);
+
+  // クイックフィルタを押すと「すべて」に戻る
+  await page.locator('.quick-filter-btn[data-quick="now"]').click();
+  await expect(page.locator('.js-access-filter .filter-btn--active')).toHaveText('すべて');
 });

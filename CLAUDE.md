@@ -19,6 +19,7 @@ docs/                     # サイト本体（GitHub Pages で公開）
 └── js/
     ├── data.js           # PLANS（旅プラン）+ SEASON_BLOCKS ★編集対象
     ├── features.js       # FEATURES（目的別の特集。プランの id を参照）★編集対象
+    ├── access.js         # 追加の移動の種類と、乗り換えの区分（JRのみ・私鉄・バス/船）
     ├── info.js           # 利用ルールとガイドで共用する描画関数
     ├── map.js            # ROUTE_LINES（路線・所要時間）・利用ルール本文
     ├── guide.js          # 乗り方ガイドの本文

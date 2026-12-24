@@ -88,12 +88,15 @@ function createCard(plan) {
     transportDiv.className = "card__transport";
     const transportTitle = document.createElement("div");
     transportTitle.className = "card__transport-title";
-    transportTitle.textContent = "グリーン券対象外の追加移動";
+    transportTitle.textContent = "グリーン券の対象外になる移動";
     transportDiv.appendChild(transportTitle);
     plan.additionalTransport.forEach(function(t) {
       const item = document.createElement("div");
       item.className = "card__transport-item";
-      item.textContent = t.mode + "：" + t.section + (t.note ? "（" + t.note + "）" : "");
+      item.appendChild(document.createTextNode((t.optional ? "【任意】" : "") + t.mode + "：" + t.section));
+      const cost = transportCost(t);
+      if (cost) appendText(item, "strong", "card__transport-cost", cost);
+      if (t.note) appendText(item, "div", "card__transport-note", t.note);
       transportDiv.appendChild(item);
     });
     body.appendChild(transportDiv);

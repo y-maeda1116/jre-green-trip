@@ -20,6 +20,7 @@ const DATA_PATH = process.env.JRE_DATA_PATH
   : path.join(__dirname, "..", "docs", "js", "data.js");
 
 const { FEATURES } = require("../docs/js/features.js");
+const { TRANSPORT_KINDS } = require("../docs/js/access.js");
 
 const ALLOWED_STATIONS = ["東京", "品川", "新宿", "上野", "横浜"];
 const ALLOWED_TYPES = ["全休", "午後休"];
@@ -137,6 +138,16 @@ function validate() {
     if (!gc || typeof gc !== "object" || !gc.from || !gc.to || !gc.line) {
       fail(id, "greenCarSection", "{ from, to, line }", JSON.stringify(gc));
     }
+
+    // additionalTransport は { mode, section, kind }。運賃は、私鉄・バス・船で省くと警告
+    (p.additionalTransport || []).forEach(function (t) {
+      if (!t.mode || !t.section) fail(id, "additionalTransport", "mode と section", JSON.stringify(t));
+      if (!Object.hasOwn(TRANSPORT_KINDS, t.kind)) {
+        fail(id, "additionalTransport.kind", Object.keys(TRANSPORT_KINDS).join(" / "), JSON.stringify(t.kind));
+      } else if (["rail", "bus", "boat"].includes(t.kind) && !t.optional && !t.fare) {
+        warn(id, "additionalTransport.fare", "未設定。" + t.mode + " の運賃の登録を推奨");
+      }
+    });
 
     // lastVerified は日付形式（推奨・現段階では警告）
     if (!p.lastVerified) {

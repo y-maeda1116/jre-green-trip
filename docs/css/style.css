@@ -456,15 +456,25 @@ body {
 }
 
 .card__transport-item {
-  display: inline-block;
-  padding: 0.15rem 0.5rem;
-  margin-right: 0.25rem;
+  padding: 0.35rem 0.6rem;
   margin-bottom: 0.25rem;
   background: #FFF3E0;
   color: var(--accent-strong);
-  border-radius: 999px;
-  font-size: 0.7rem;
+  border-radius: 6px;
+  font-size: 0.75rem;
   font-weight: 500;
+  line-height: 1.6;
+}
+
+.card__transport-cost {
+  margin-left: 0.5rem;
+  font-weight: 700;
+}
+
+.card__transport-note {
+  font-size: 0.7rem;
+  font-weight: 400;
+  color: var(--text-secondary);
 }
 
 /* Recommend */
