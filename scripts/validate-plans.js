@@ -30,6 +30,11 @@ function loadData() {
   return require(DATA_PATH);
 }
 
+/** プランの季節ブロック名の配列。seasonBlock は文字列、または2つのブロックにまたがるときの配列 */
+function blockNamesOf(p) {
+  return [].concat(p.seasonBlock || []).map(function (s) { return String(s).split("（")[0]; });
+}
+
 function validate() {
   const data = loadData();
   const PLANS = data.PLANS;
@@ -85,15 +90,24 @@ function validate() {
     }
 
     // seasonBlock は SEASON_BLOCKS に存在
-    const blockName = typeof p.seasonBlock === "string" ? p.seasonBlock.split("（")[0] : "";
-    const block = blockByName[blockName];
-    if (!block) fail(id, "seasonBlock", "SEASON_BLOCKS の name のいずれか", JSON.stringify(p.seasonBlock));
+    const blockNames = blockNamesOf(p);
+    const blocks = blockNames.map(function (n) { return blockByName[n]; });
+    const blocksOk = blocks.length > 0 && blocks.every(Boolean);
+    if (!blocksOk) fail(id, "seasonBlock", "SEASON_BLOCKS の name のいずれか（またはその配列）", JSON.stringify(p.seasonBlock));
 
     // 対象月が季節ブロックに含まれる
-    if (block && Array.isArray(p.targetMonth)) {
+    if (blocksOk && Array.isArray(p.targetMonth)) {
+      const label = blockNames.join("・");
+      const months = blocks.flatMap(function (b) { return b.months; });
       p.targetMonth.forEach(function (m) {
-        if (!block.months.includes(m)) {
-          fail(id, "targetMonth", blockName + " の対象月(" + block.months.join(",") + ")に含まれること", m + " is not included in season block " + blockName);
+        if (!months.includes(m)) {
+          fail(id, "targetMonth", label + " の対象月(" + months.join(",") + ")に含まれること", m + " is not included in season block " + label);
+        }
+      });
+      // 対象月が1つもないブロックを付けていないか
+      blocks.forEach(function (b) {
+        if (!b.months.some(function (m) { return p.targetMonth.includes(m); })) {
+          fail(id, "seasonBlock", "対象月を含むブロックだけ", b.name);
         }
       });
     }
@@ -145,9 +159,10 @@ function coverageWarnings(PLANS, SEASON_BLOCKS, warnings) {
   function check(getA, allA, getB, allB, labelA, labelB) {
     const covered = {};
     PLANS.forEach(function (p) {
-      const b = getB(p);
-      getA(p).forEach(function (a) {
-        covered[a + "\t" + b] = true;
+      [].concat(getB(p)).forEach(function (b) {
+        getA(p).forEach(function (a) {
+          covered[a + "\t" + b] = true;
+        });
       });
     });
     const missing = [];
@@ -163,7 +178,7 @@ function coverageWarnings(PLANS, SEASON_BLOCKS, warnings) {
 
   check(
     function (p) { return p.baseStations; }, ALLOWED_STATIONS,
-    function (p) { return p.seasonBlock.split("（")[0]; }, SEASON_BLOCKS.map(function (b) { return b.name; }),
+    blockNamesOf, SEASON_BLOCKS.map(function (b) { return b.name; }),
     "発駅", "季節ブロック"
   );
   check(

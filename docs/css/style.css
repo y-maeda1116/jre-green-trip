@@ -367,6 +367,19 @@ body {
   color: var(--text-secondary);
 }
 
+.card__source {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+  margin-top: 0.4rem;
+  font-size: 0.7rem;
+}
+
+.card__source-link {
+  color: var(--primary);
+  font-weight: 600;
+}
+
 .card__transport {
   margin-bottom: 0.75rem;
 }
@@ -883,6 +896,76 @@ body {
   padding: 0.5rem 0.75rem;
   border-radius: var(--radius-sm);
   line-height: 1.6;
+}
+
+.rules-info {
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.rules-info__title {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.rules-info__text {
+  font-size: 0.85rem;
+  line-height: 1.7;
+  margin-bottom: 0.75rem;
+}
+
+.rules-info__text:last-child {
+  margin-bottom: 0;
+}
+
+.rules-info__scroll {
+  overflow-x: auto;
+  margin-bottom: 0.75rem;
+}
+
+.rules-info__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+
+.rules-info__th,
+.rules-info__td {
+  padding: 0.5rem;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--border);
+}
+
+.rules-info__th {
+  background: var(--bg);
+  white-space: nowrap;
+}
+
+.rules-info__steps {
+  padding-left: 1.4rem;
+  font-size: 0.85rem;
+  line-height: 1.7;
+}
+
+.rules-info__step + .rules-info__step {
+  margin-top: 0.35rem;
+}
+
+.rules-sources {
+  margin-top: 1rem;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+.rules-sources__link {
+  color: var(--primary);
 }
 
 .rules-tips-title {

@@ -66,8 +66,10 @@ function recommendPlans(PLANS, SEASON_BLOCKS, context) {
 
   // 期限切れブロックを除外した候補
   var candidates = PLANS.filter(function (p) {
-    var name = p.seasonBlock.split("（")[0];
-    return activeNames.indexOf(name) !== -1;
+    // seasonBlock は文字列。対象月が2つのブロックにまたがるプランは配列
+    return [].concat(p.seasonBlock).some(function (s) {
+      return activeNames.indexOf(s.split("（")[0]) !== -1;
+    });
   });
 
   var scored = candidates.map(function (p) {
