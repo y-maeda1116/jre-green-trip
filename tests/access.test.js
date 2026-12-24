@@ -26,6 +26,8 @@ test("所要時間と運賃の表記は、ある項目だけをつなぐ", () =>
   assert.equal(transportCost({ minutes: 40, fare: "片道810円" }), "約40分・片道810円");
   assert.equal(transportCost({ minutes: 35 }), "約35分");
   assert.equal(transportCost({}), "");
+  assert.equal(transportCost({ kind: "bus", minutes: 20 }), "約20分・運賃は要確認");
+  assert.equal(transportCost({ kind: "jr", minutes: 20 }), "約20分");
 });
 
 test("どの区分にもプランがある", () => {

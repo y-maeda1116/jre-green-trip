@@ -35,6 +35,7 @@ function transportCost(t) {
   const parts = [];
   if (t.minutes) parts.push("約" + t.minutes + "分");
   if (t.fare) parts.push(t.fare);
+  else if (["rail", "bus", "boat"].includes(t.kind)) parts.push("運賃は要確認");
   return parts.join("・");
 }
 

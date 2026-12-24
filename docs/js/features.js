@@ -17,7 +17,8 @@ const FEATURES = [
       { plan: "tokyo-numazu-07", point: "水族館と海鮮のランチを、港のまわりで楽しめます" },
       { plan: "ueno-toro-07", point: "駅から徒歩約5分。屋内の展示で名品の盆栽を見られます" },
       { plan: "tokyo-utsunomiya-08", point: "主役は餃子の食べ比べ。雨でも予定を変えずに済みます" },
-      { plan: "ueno-utsunomiya-12", point: "餃子のあとはバーでカクテル。夜は屋内でゆっくり" }
+      { plan: "ueno-utsunomiya-12", point: "餃子のあとはバーでカクテル。夜は屋内でゆっくり" },
+      { plan: "ueno-iwatsuki-02", point: "人形博物館は駅から徒歩約10分。雛めぐりも屋内の展示が中心です" }
     ]
   },
   {
@@ -51,7 +52,9 @@ const FEATURES = [
       { plan: "shinjuku-okutama-07", point: "駅に近いキャンプ場で川遊び。河原では目を離さずに" },
       { plan: "ueno-nagatoro-05", point: "約20分の舟下りで、渓谷の景色を楽しめます" },
       { plan: "yokohama-yokosuka-12", point: "約45分のクルーズで、大きな艦船を海から見られます" },
-      { plan: "yokohama-kurihama-10", point: "フェリーとロープウェーに乗る、乗り物づくしの一日です" }
+      { plan: "yokohama-kurihama-10", point: "フェリーとロープウェーに乗る、乗り物づくしの一日です" },
+      { plan: "tokyo-chibazoo-05", point: "つり下げ式のモノレールで動物園へ。中学生以下は入園無料です" },
+      { plan: "shinjuku-tamazoo-10", point: "広い丘の動物園へモノレールで。小学生以下は入園無料です" }
     ]
   },
   {
@@ -66,11 +69,13 @@ const FEATURES = [
       { plan: "yokohama-mito-03", point: "片道約2時間半、グリーン車の時間もたっぷりです" },
       { plan: "shinagawa-kamakura-03", point: "花の公園とお寺で、入園料・拝観料は合わせて900円" },
       { plan: "ueno-koga-03", point: "広い公園に咲く花桃を、午後だけで見に行けます" },
+      { plan: "ueno-iwatsuki-02", point: "博物館の観覧料は300円が基本。雛めぐりは無料です" },
       { plan: "ueno-kumagaya-03", point: "駅から徒歩約5分の夜桜。見るだけなら無料です" },
       { plan: "shinjuku-kabe-04", point: "入山料300円で、すり鉢状の斜面を埋めるつつじを一望" },
       { plan: "ueno-hitachi-04", point: "101km以上乗って、ネモフィラの丘は入園料800円です" },
       { plan: "shinagawa-ofuna-05", point: "バラと花菖蒲の公園は入園料400円。片道約40分です" },
       { plan: "tokyo-mito-06", point: "約6,000株のあじさいを無料で見られます" },
+      { plan: "ueno-ryugasaki-06", point: "ローカル線に揺られて、名物コロッケの食べ歩き" },
       { plan: "ueno-toro-07", point: "美術館の観覧料は310円。駅から徒歩約5分です" },
       { plan: "shinagawa-zushi-07", point: "由比ヶ浜と逗子海岸、海辺の散歩が主役です" },
       { plan: "yokohama-kamakura-09", point: "片道約30分。銭洗弁財天と佐助稲荷を歩いて回ります" },
@@ -94,6 +99,7 @@ const FEATURES = [
       { plan: "shinjuku-maebashi-04", point: "新宿から高崎まで乗り、赤城山麓の桜を見に行きます" },
       { plan: "ueno-maebashi-05", point: "春のばら園を歩き、帰りは前橋から上野まで直通で" },
       { plan: "ueno-hitachi-04", point: "ネモフィラの丘の帰りに、勝田から上野まで約2時間10分" },
+      { plan: "ueno-nakaminato-08", point: "那珂湊の海鮮の帰りに、勝田から上野まで約2時間10分" },
       { plan: "tokyo-numazu-07", point: "東京から熱海までがグリーン車。その先は普通車で沼津港へ" },
       { plan: "ueno-nikko-08", point: "上野から宇都宮まで乗り、日光線で世界遺産へ" },
       { plan: "ueno-yokokawa-08", point: "上野から高崎まで乗り、碓氷峠のふもとへ" },
@@ -118,8 +124,10 @@ const FEATURES = [
       { plan: "ueno-koga-03", point: "花桃：例年3月3週目ごろ〜3月末に桃まつり" },
       { plan: "ueno-kumagaya-03", point: "桜：例年3月下旬〜4月上旬" },
       { plan: "tokyo-sakura-04", point: "桜：例年3月下旬〜4月中旬" },
+      { plan: "shinjuku-shimoyoshida-04", point: "桜と富士山：例年4月上旬〜中旬" },
       { plan: "shinjuku-maebashi-04", point: "桜：例年4月1〜3週目に桜まつり" },
       { plan: "ueno-hitachi-04", point: "ネモフィラ：例年4月中旬〜5月上旬" },
+      { plan: "ueno-tatebayashi-04", point: "つつじ：例年4月中旬〜下旬" },
       { plan: "tokyo-ashikaga-04", point: "藤：例年4月中旬〜5月中旬" },
       { plan: "shinjuku-kabe-04", point: "つつじ：例年4月2週目ごろ〜5月1週目ごろにつつじまつり" },
       { plan: "ueno-konosu-05", point: "ポピー：例年5月中旬ごろ" },
@@ -170,7 +178,9 @@ const FEATURES = [
       { plan: "shinjuku-katsunuma-09", point: "ぶどう狩りと、甲州ワインの試飲" },
       { plan: "shinjuku-otsuki-10", point: "富士山のふもとで、熱々のほうとう" },
       { plan: "shinjuku-takasaki-11", point: "大盛りで知られる高崎パスタ" },
-      { plan: "yokohama-yokosuka-12", point: "軍港めぐりのあとに、横須賀海軍カレー" }
+      { plan: "yokohama-yokosuka-12", point: "軍港めぐりのあとに、横須賀海軍カレー" },
+      { plan: "ueno-nakaminato-08", point: "港の市場で海鮮の昼食" },
+      { plan: "ueno-ryugasaki-06", point: "揚げたての龍ケ崎コロッケ" }
     ]
   },
   {
