@@ -85,9 +85,9 @@ jre-green-trip/
 
 > `baseStation`（文字列）は `baseStations`（配列）へ移行済み。所要時間順の並べ替えには `oneWayMinutes`、グリーン車区間の取得には `greenCarSection` を使用します。
 
-### 季節ブロック（`SEASON_BLOCKS`）
-
 開催日が毎年変わるイベントは、特定の年の日付ではなく「例年10月2〜3週目ごろ」のように例年の時期で書きます。
+
+### 季節ブロック（`SEASON_BLOCKS`）
 
 グリーン券は判定月（3・6・9・12月）の翌々月1日以降に進呈され、進呈日から約3か月間有効（[公式の特典ページ](https://www.rakuten-bank.co.jp/jrebank/campaign/jreg-tokuten/)、2026-12-24 確認）。進呈月と利用可能期間・有効期限（月末）の対応:
 
