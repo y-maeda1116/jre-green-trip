@@ -4,6 +4,7 @@ const state = {
   baseStation: "all",
   month: "all",
   type: "all",
+  access: "all",
   quickFilter: null,
   feature: null,
   currentPage: "plans",

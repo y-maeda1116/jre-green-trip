@@ -54,6 +54,18 @@ function renderTypeFilter() {
   });
 }
 
+function renderAccessFilter() {
+  const container = $(".js-access-filter");
+  container.innerHTML = "";
+  [{ value: "all", label: "すべて" }].concat(ACCESS_TYPES).forEach(a => {
+    const btn = document.createElement("button");
+    btn.className = "filter-btn" + (state.access === a.value ? " filter-btn--active" : "");
+    btn.dataset.access = a.value;
+    btn.textContent = a.label;
+    container.appendChild(btn);
+  });
+}
+
 function renderQuickFilters() {
   const container = $(".js-quick-filters");
   container.innerHTML = "";
@@ -117,6 +129,7 @@ function filterPlans() {
     if (state.baseStation !== "all" && !plan.baseStations.includes(state.baseStation)) return false;
     if (state.month !== "all" && !plan.targetMonth.includes(Number(state.month))) return false;
     if (state.type !== "all" && plan.type !== state.type) return false;
+    if (state.access !== "all" && accessType(plan) !== state.access) return false;
     if (state.quickFilter) {
       const now = new Date();
       const cm = now.getMonth() + 1;

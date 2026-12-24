@@ -4,6 +4,7 @@ function init() {
   renderStationToggle();
   renderMonthFilter();
   renderTypeFilter();
+  renderAccessFilter();
   renderQuickFilters();
   renderFeatureFilter();
   renderAlertBanner();
@@ -41,6 +42,15 @@ function bindEvents() {
     renderCards();
   });
 
+  $(".js-access-filter").addEventListener("click", function(e) {
+    var btn = e.target.closest("[data-access]");
+    if (!btn) return;
+    state.access = btn.dataset.access;
+    setActiveButton($(".js-access-filter"), btn, "filter-btn");
+    resetQuickFilters();
+    renderCards();
+  });
+
   $(".js-feature-filter").addEventListener("click", function(e) {
     var btn = e.target.closest("[data-feature]");
     if (!btn) return;
@@ -64,10 +74,12 @@ function bindEvents() {
     }
     state.month = "all";
     state.type = "all";
+    state.access = "all";
     state.baseStation = "all";
     selectFeature(null);
     setActiveButton($(".js-month-filter"), document.querySelector('[data-month="all"]'), "filter-btn");
     setActiveButton($(".js-type-filter"), document.querySelector('[data-type="all"]'), "filter-btn");
+    setActiveButton($(".js-access-filter"), document.querySelector('[data-access="all"]'), "filter-btn");
     setActiveButton($(".js-station-toggle"), document.querySelector('[data-station="all"]'), "station-toggle__btn");
     renderCards();
   });
