@@ -14,11 +14,14 @@ JRE BANK の「普通列車グリーン券（有効期限3ヶ月）」を無駄�
 
 ```
 docs/                     # サイト本体（GitHub Pages で公開）
-├── index.html            # 3ページ構成のエントリポイント
+├── index.html            # 4ページ構成のエントリポイント
 ├── css/style.css
 └── js/
     ├── data.js           # PLANS（旅プラン）+ SEASON_BLOCKS ★編集対象
+    ├── features.js       # FEATURES（目的別の特集。プランの id を参照）★編集対象
+    ├── info.js           # 利用ルールとガイドで共用する描画関数
     ├── map.js            # ROUTE_LINES（路線・所要時間）・利用ルール本文
+    ├── guide.js          # 乗り方ガイドの本文
     ├── recommend.js      # プラン推薦ロジック（純粋関数）
     └── app/              # フィルタ・カード描画・期限アラート（機能別に分割）
         ├── state.js      # 共通状態 (state)・ユーティリティ ($, $$)

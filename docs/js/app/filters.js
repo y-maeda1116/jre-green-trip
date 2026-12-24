@@ -74,8 +74,46 @@ function renderQuickFilters() {
   });
 }
 
+function renderFeatureFilter() {
+  const container = $(".js-feature-filter");
+  container.innerHTML = "";
+  FEATURES.forEach(f => {
+    const btn = document.createElement("button");
+    btn.className = "filter-btn";
+    btn.dataset.feature = f.id;
+    btn.setAttribute("aria-pressed", "false");
+    btn.textContent = f.icon + " " + f.title;
+    container.appendChild(btn);
+  });
+}
+
+/** 特集を選ぶ。null で解除。発駅・月・休暇タイプの条件とは重ねて使える */
+function selectFeature(id) {
+  state.feature = FEATURES.find(f => f.id === id) || null;
+  $$(".js-feature-filter [data-feature]").forEach(btn => {
+    const active = state.feature !== null && btn.dataset.feature === state.feature.id;
+    btn.classList.toggle("filter-btn--active", active);
+    btn.setAttribute("aria-pressed", String(active));
+  });
+  const lead = $(".js-feature-lead");
+  lead.hidden = state.feature === null;
+  lead.textContent = state.feature ? state.feature.lead : "";
+}
+
+/** 表示中の特集での、プランのおすすめポイント。特集を選んでいなければ空文字 */
+function featurePoint(plan) {
+  const pick = state.feature && state.feature.picks.find(p => p.plan === plan.id);
+  return pick ? pick.point : "";
+}
+
+/** 特集を選んでいるときは、その特集のプランを特集の並び順で返す */
+function plansInFeature() {
+  if (!state.feature) return PLANS;
+  return state.feature.picks.map(pick => PLANS.find(p => p.id === pick.plan));
+}
+
 function filterPlans() {
-  return PLANS.filter(plan => {
+  return plansInFeature().filter(plan => {
     if (state.baseStation !== "all" && !plan.baseStations.includes(state.baseStation)) return false;
     if (state.month !== "all" && !plan.targetMonth.includes(Number(state.month))) return false;
     if (state.type !== "all" && plan.type !== state.type) return false;

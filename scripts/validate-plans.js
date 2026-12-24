@@ -19,6 +19,8 @@ const DATA_PATH = process.env.JRE_DATA_PATH
   ? path.resolve(process.env.JRE_DATA_PATH)
   : path.join(__dirname, "..", "docs", "js", "data.js");
 
+const { FEATURES } = require("../docs/js/features.js");
+
 const ALLOWED_STATIONS = ["東京", "品川", "新宿", "上野", "横浜"];
 const ALLOWED_TYPES = ["全休", "午後休"];
 const ID_PATTERN = /^[a-z]+-[a-z]+-\d{2}$/;
@@ -147,6 +149,17 @@ function validate() {
     if (p.officialUrl !== undefined && p.officialUrl !== "" && !/^https:\/\//.test(p.officialUrl)) {
       warn(id, "officialUrl", "HTTPS URL でない", JSON.stringify(p.officialUrl));
     }
+  });
+
+  // 特集が指すプランは PLANS に存在し、特集の中で重複しない
+  FEATURES.forEach(function (f) {
+    const seenPicks = new Set();
+    f.picks.forEach(function (pick) {
+      if (!seenIds[pick.plan]) fail("特集 " + f.id, "picks", "PLANS にある id", JSON.stringify(pick.plan));
+      if (seenPicks.has(pick.plan)) fail("特集 " + f.id, "picks", "重複なし", JSON.stringify(pick.plan));
+      seenPicks.add(pick.plan);
+      if (!pick.point) fail("特集 " + f.id, "point", "空でない文字列", JSON.stringify(pick.point));
+    });
   });
 
   // カバレッジ警告（指定軸の組み合わせが0件なら警告）

@@ -50,6 +50,14 @@ function createCard(plan) {
   });
   body.appendChild(meta);
 
+  const point = featurePoint(plan);
+  if (point) {
+    const pointEl = document.createElement("p");
+    pointEl.className = "card__point";
+    pointEl.textContent = point;
+    body.appendChild(pointEl);
+  }
+
   const desc = document.createElement("p");
   desc.className = "card__description";
   desc.textContent = plan.description;
