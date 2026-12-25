@@ -53,9 +53,11 @@ const GUIDE_SECTIONS = [
       ["上野・東京 ↔ 前橋", "前橋行きは深夜だけ。前橋発は朝と、16時13分・18時15分・19時13分ごろ"],
       ["東京 ↔ 伊東", "伊東行きは15時すぎ以降の数本。伊東発は朝1本と、17時45分・18時44分・20時5分ごろ"],
       ["東京 ↔ 上総一ノ宮", "下りは朝8〜9時台と、14時台後半以降。上りは朝、10〜11時台、16時すぎ以降"],
-      ["横浜 → 久里浜", "昼間は1時間に1本ほど。ほかは逗子どまり"]
+      ["東京 ↔ 成田", "昼間は1時間に1本ほど。東京発は毎時15分ごろ、成田発は毎時15分ごろ"],
+      ["横浜 → 久里浜", "昼間は1時間に1本ほど。ほかは逗子どまり"],
+      ["大月 → 新宿・東京", "早朝〜朝7時台と、11時ごろ以降に1時間に1本ほど"]
     ],
-    note: "2026年10〜12月の時刻表で見た、おもに平日の目安です。2027年3月13日にダイヤ改正があるので、乗る前に当日の時刻表で確認してください。"
+    note: "2026年10〜12月の時刻表で見た目安です。平日と土休日で時間帯はほぼ同じですが、発車時刻が数分違うことがあります。2027年3月13日にダイヤ改正があるので、乗る前に当日の時刻表で確認してください。"
   },
   {
     title: "乗ってから降りるまで",
@@ -86,6 +88,9 @@ const GUIDE_SOURCES = [
   { label: "駅探「東京駅 総武線の時刻表」", url: "https://ekitan.com/timetable/railway/line-station/120-22/d1" },
   { label: "駅探「上総一ノ宮駅 外房線の時刻表」", url: "https://ekitan.com/timetable/railway/line-station/129-12/d1" },
   { label: "駅探「横浜駅 横須賀線の時刻表」", url: "https://ekitan.com/timetable/railway/line-station/164-5/d2" },
+  { label: "NAVITIME「上野駅 常磐線の時刻表（土休日を含む）」", url: "https://www.navitime.co.jp/diagram/timetable?node=00004067&lineId=00000151&updown=1&trainType=%E6%99%AE%E9%80%9A" },
+  { label: "NAVITIME「成田駅 成田線の時刻表（土休日を含む）」", url: "https://www.navitime.co.jp/diagram/timetable?node=00004636&lineId=00000160&updown=0" },
+  { label: "NAVITIME「大月駅 中央本線の時刻表（土休日を含む）」", url: "https://www.navitime.co.jp/diagram/timetable?node=00005579&lineId=00000176&updown=0" },
   { label: "東海道線の車窓", url: "https://note.com/suwacchi2/n/n96c5e2fee836" }
 ];
 
