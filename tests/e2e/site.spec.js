@@ -202,3 +202,31 @@ test('グリーン車を降りたあとの行き方で、発駅・特集と重�
   await page.locator('.quick-filter-btn[data-quick="now"]').click();
   await expect(page.locator('.js-access-filter .filter-btn--active')).toHaveText('すべて');
 });
+
+test('「1日」「午後休」は、発駅・月・特集・乗り換えと重ねて絞り込める', async ({ page }) => {
+  await open(page);
+  await expect(page.locator('.js-type-filter .filter-btn')).toHaveText(['すべて', '1日（全休）', '午後休']);
+
+  await page.locator('.js-type-filter [data-type="午後休"]').click();
+  let expected = PLANS.filter((p) => p.type === '午後休');
+  await expect(cards(page)).toHaveCount(expected.length);
+
+  await page.locator('.js-station-toggle [data-station="新宿"]').click();
+  expected = expected.filter((p) => p.baseStations.includes('新宿'));
+  await expect(cards(page)).toHaveCount(expected.length);
+
+  await page.locator('.js-access-filter [data-access="rail"]').click();
+  expected = expected.filter((p) => accessType(p) === 'rail');
+  await expect(cards(page)).toHaveCount(expected.length);
+
+  await page.locator('.js-month-filter [data-month="2"]').click();
+  expected = expected.filter((p) => p.targetMonth.includes(2));
+  await expect(cards(page)).toHaveCount(expected.length);
+
+  await page.locator('.js-access-filter [data-access="all"]').click();
+  await page.locator('.js-month-filter [data-month="all"]').click();
+  await page.locator('.js-feature-filter [data-feature="budget"]').click();
+  const budget = FEATURES.find((f) => f.id === 'budget');
+  const half = PLANS.filter((p) => p.type === '午後休' && p.baseStations.includes('新宿'));
+  await expect(cards(page)).toHaveCount(half.filter((p) => budget?.picks.some((x) => x.plan === p.id)).length);
+});

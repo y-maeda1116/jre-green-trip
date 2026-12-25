@@ -190,7 +190,7 @@ function renderRecommend() {
     : "";
   var fallbackText = result.meta.isFallback
     ? "完全一致はありませんが、条件に近い候補を表示しています。"
-    : "いまの発駅・休暇タイプの条件で、上位3件をおすすめします。";
+    : "いまの発駅・使える時間の条件で、上位3件をおすすめします。";
   subEl.textContent = deadlineText + fallbackText;
   result.items.forEach(function(item) {
     cardsEl.appendChild(createRecommendCard(item));

@@ -42,7 +42,7 @@ function renderTypeFilter() {
   container.innerHTML = "";
   const types = [
     { value: "all", label: "すべて" },
-    { value: "全休", label: "全休" },
+    { value: "全休", label: "1日（全休）" },
     { value: "午後休", label: "午後休" }
   ];
   types.forEach((t, i) => {
@@ -74,7 +74,7 @@ function renderQuickFilters() {
 
   const filters = [
     { key: "now", label: monthNames[currentMonth] + "の午後休プラン" },
-    { key: "weekend", label: "今月・来月の全休プラン" }
+    { key: "weekend", label: "今月・来月の1日プラン" }
   ];
 
   filters.forEach(f => {
@@ -99,7 +99,7 @@ function renderFeatureFilter() {
   });
 }
 
-/** 特集を選ぶ。null で解除。発駅・月・休暇タイプの条件とは重ねて使える */
+/** 特集を選ぶ。null で解除。発駅・月・使える時間の条件とは重ねて使える */
 function selectFeature(id) {
   state.feature = FEATURES.find(f => f.id === id) || null;
   $$(".js-feature-filter [data-feature]").forEach(btn => {
