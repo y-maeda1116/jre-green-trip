@@ -24,6 +24,9 @@ const { TRANSPORT_KINDS } = require("../docs/js/access.js");
 
 const ALLOWED_STATIONS = ["東京", "品川", "新宿", "上野", "横浜"];
 const ALLOWED_TYPES = ["全休", "午後休"];
+// 午後休プランの出発（以降）と帰着（まで）の時刻
+const HALF_DAY_START = "12:00";
+const HALF_DAY_END = "22:00";
 const ID_PATTERN = /^[a-z]+-[a-z]+-\d{2}$/;
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -131,6 +134,16 @@ function validate() {
     // scheduleSample は空でない
     if (typeof p.scheduleSample !== "string" || p.scheduleSample.trim() === "") {
       fail(id, "scheduleSample", "空でない文字列", JSON.stringify(p.scheduleSample));
+    }
+
+    // 午後休は、午後に出発して夜遅くならずに帰れる行程にする
+    if (p.type === "午後休") {
+      const times = String(p.scheduleSample).match(/\d{2}:\d{2}/g) || [];
+      const start = times[0];
+      const end = times[times.length - 1];
+      if (!start || start < HALF_DAY_START || end > HALF_DAY_END) {
+        fail(id, "scheduleSample", "午後休は" + HALF_DAY_START + "以降に出発し" + HALF_DAY_END + "までに帰着", start + "〜" + end);
+      }
     }
 
     // greenCarSection は { from, to, line }
